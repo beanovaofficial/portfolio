@@ -149,29 +149,28 @@ table.raw{width:100%;border-collapse:collapse;font-size:15px}
 .tags span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:3px 9px;color:var(--ink)}
 @media(max-width:900px){.proj article{grid-template-columns:minmax(0,1fr)}}
 
-/* gantt */
-.ax,.gr summary{display:grid;grid-template-columns:minmax(0,21em) minmax(0,1fr);gap:20px}
-.ax .yrs{position:relative;height:24px;font-size:13px;color:var(--dim)}
-.ax .yrs span{position:absolute;transform:translateX(-50%)}
-.ax .yrs span:first-child{transform:none}
-.gr{border-top:1px solid var(--line)}
-.gr summary{list-style:none;cursor:pointer}
-.gr summary::-webkit-details-marker{display:none}
-.gr summary:hover .lab b{text-decoration:underline;text-underline-offset:3px}
-.lab{padding:14px 0}
-.lab b{display:block;font-weight:600;line-height:1.35}
-.lab>span{display:block;font-size:14px;color:var(--mute)}
-.lab .d{font-size:13px;color:var(--dim);white-space:nowrap}
-.tog{font-size:13px;color:var(--rel)}
-.gr[open] .tog{color:var(--key)}
-.trk{position:relative;align-self:center;height:14px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/9))}
-.trk i{position:absolute;top:0;bottom:0;border-radius:7px;min-width:6px}
-.more{padding:0 0 18px;color:var(--mute);max-width:70ch}
-.more ul{margin:0;padding-left:1.1em}
-.more li{margin:4px 0}
-.keyrow{display:flex;gap:22px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin:-14px 0 26px}
-.keyrow i{display:inline-block;width:22px;height:8px;border-radius:4px;margin-right:8px;vertical-align:middle}
-@media(max-width:700px){.ax,.gr summary{grid-template-columns:minmax(0,1fr);gap:0}.ax .lab{display:none}.trk{margin-bottom:14px}}
+/* experience timeline */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:5.2em 28px minmax(0,1fr);column-gap:clamp(10px,2vw,22px)}
+.tl .yr{font-family:"Funnel Display",sans-serif;font-weight:700;font-size:clamp(22px,2.6vw,32px);line-height:1;color:var(--mute);padding-top:2px;text-align:right}
+.tl .rail{position:relative}
+.tl .rail::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
+.tl li:first-child .rail::before{top:10px}
+.tl li:last-child .rail::before{bottom:auto;height:10px}
+.tl .rail i{position:absolute;left:50%;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:2px solid var(--rel)}
+.tl li.now .rail i{background:var(--key);border-color:var(--key);box-shadow:0 0 0 5px rgba(242,200,17,.15)}
+.tl li.now .yr{color:var(--key)}
+.tl .bd{padding:0 0 clamp(30px,4vw,44px);max-width:760px}
+.tl h3{font-size:clamp(19px,2vw,23px)}
+.tl .org{margin:4px 0 0;color:var(--ink)}
+.tl .org span{color:var(--mute)}
+.tl .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 0;font-size:14px;color:var(--dim)}
+.tl .meta b{font-weight:500;color:var(--rel)}
+.tl li.now .meta b{color:var(--key)}
+.tl ul{margin:12px 0 0;padding-left:1.1em;color:var(--mute)}
+.tl ul li{display:list-item;margin:4px 0}
+.tl .minor h3{font-size:17px}
+@media(max-width:600px){.tl li{grid-template-columns:3.1em 22px minmax(0,1fr)}.tl .yr{font-size:18px}}
 
 /* dashboards */
 .dv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,20em);gap:24px;align-items:start}
@@ -192,20 +191,25 @@ table.raw{width:100%;border-collapse:collapse;font-size:15px}
 .dl small{display:block;color:var(--dim);font-size:13px}
 @media(max-width:900px){.dv{grid-template-columns:minmax(0,1fr)}.dl{max-height:none;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}}
 
-/* skills matrix */
-.mx{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-table.pivot{border-collapse:collapse;width:100%;min-width:600px;font-size:15px}
-.pivot th,.pivot td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left}
-.pivot thead th{background:var(--pan2);font-weight:600;font-size:13px;color:var(--mute);vertical-align:bottom;line-height:1.3}
-.pivot thead th small{display:block;color:var(--dim);font-weight:400}
-.pivot tbody th{font-weight:600;white-space:nowrap;background:var(--pan)}
-.pivot tbody tr:last-child>*{border-bottom:0}
-.pivot td{font-size:13px;color:var(--mute);line-height:1.3}
-.pivot td.x{color:var(--ink)}
-.pivot td.x::before{content:"";display:block;width:10px;height:10px;border-radius:50%;background:var(--rel);margin-bottom:5px}
-.pivot td.t{text-align:right;color:var(--dim);font-size:14px}
-.also{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 40px;margin-top:28px;color:var(--mute)}
-.also b{color:var(--ink);font-weight:600;display:block}
+/* skills by pipeline stage */
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--pan)}
+.st{border-right:1px solid var(--line);display:flex;flex-direction:column}
+.st:last-child{border-right:0}
+.st .thd{gap:10px}
+.st .thd em{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--rel);font-size:13px;font-weight:600;flex:none}
+.st p.what{margin:0;padding:12px 16px 4px;color:var(--dim);font-size:14px;line-height:1.45}
+.st ul{list-style:none;margin:0;padding:6px 16px 16px}
+.st li{padding:12px 0;border-bottom:1px solid var(--line)}
+.st li:last-child{border-bottom:0}
+.st li>b{display:block;font-family:"Funnel Display",sans-serif;font-size:20px;font-weight:700;line-height:1.2}
+.st .at{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.st .at>span{font-size:12.5px;line-height:1.3;padding:3px 8px;border-radius:6px;background:var(--pan2);color:var(--mute)}
+.st .at>span.cert{color:var(--key)}
+.st .at>span.none{background:none;padding:0;color:var(--dim)}
+.langs{margin:24px 0 0;color:var(--mute)}
+.langs b{color:var(--ink);font-weight:600;margin-right:6px}
+@media(max-width:1000px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(2){border-right:0}.st:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}.st{border-right:0;border-bottom:1px solid var(--line)}.st:last-child{border-bottom:0}}
 
 /* education */
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px 64px}
@@ -215,6 +219,11 @@ table.pivot{border-collapse:collapse;width:100%;min-width:600px;font-size:15px}
 .ed .top>span{color:var(--dim);font-size:14px;white-space:nowrap}
 .ed p{margin:4px 0 0;color:var(--mute);font-size:15px}
 .gpa{color:var(--key);font-weight:600}
+.ed .sch{color:var(--ink);font-size:16px;margin-top:2px}
+.ed .gp{font-size:14px}
+.ed .th3{font-family:"Funnel Sans",sans-serif;font-size:15px;font-weight:600;margin:14px 0 2px;color:var(--ink)}
+.ed .tags{margin-top:12px}
+.two>div:first-child .ed{padding:22px 0}
 
 /* contact */
 .contact h2{font-size:clamp(34px,5.6vw,72px);font-weight:800;max-width:16ch}
@@ -248,8 +257,8 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
       <svg id="rels" aria-hidden="true"></svg>
       <a class="dim da" href="#experience" data-k="experience"><div class="thd"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><b>Experience</b><span class="n">7</span></div>
         <ul><li>Data Analyst<em>2026</em></li><li>Junior Analyst, Bank Sinarmas<em>2023–25</em></li><li>Data Scientist<em>2022–23</em></li><li class="more"><span data-l="en">+ 4 more</span><span data-l="id">+ 4 lainnya</span></li></ul></a>
-      <a class="dim db" href="#work" data-k="work"><div class="thd"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><b>Work</b><span class="n">4</span></div>
-        <ul><li><span data-l="en">Finance dashboards</span><span data-l="id">Dashboard keuangan</span><em>Power BI</em></li><li><span data-l="en">Report automation</span><span data-l="id">Otomasi laporan</span><em>VBA</em></li><li><span data-l="en">Report digitalization</span><span data-l="id">Digitalisasi laporan</span><em>Power BI</em></li><li class="more"><span data-l="en">+ 1 more</span><span data-l="id">+ 1 lainnya</span></li></ul></a>
+      <a class="dim db" href="#work" data-k="work"><div class="thd"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><b>Work</b><span class="n">3</span></div>
+        <ul><li><span data-l="en">Finance dashboards</span><span data-l="id">Dashboard keuangan</span><em>Power BI</em></li><li><span data-l="en">Report automation</span><span data-l="id">Otomasi laporan</span><em>VBA</em></li><li><span data-l="en">Report digitalization</span><span data-l="id">Digitalisasi laporan</span><em>Power BI</em></li></ul></a>
       <a class="dim dc" href="#dashboards" data-k="dashboards"><div class="thd"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><b>Dashboards</b><span class="n">10</span></div>
         <ul><li>Global Life Expectancy<em>Tableau</em></li><li>HR Attrition<em>Tableau</em></li><li>Hotel Performance<em>Tableau</em></li><li class="more"><span data-l="en">+ 7 more</span><span data-l="id">+ 7 lainnya</span></li></ul></a>
       <div class="fact" id="fact">
@@ -269,7 +278,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
           <a class="btn" href="#demo"><span data-l="en">See how I automate a report</span><span data-l="id">Lihat cara saya mengotomasi laporan</span></a>
         </div>
       </div>
-      <a class="dim dd" href="#skills" data-k="skills"><div class="thd"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><b>Skills</b><span class="n">9</span></div>
+      <a class="dim dd" href="#skills" data-k="skills"><div class="thd"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><b>Skills</b><span class="n">10</span></div>
         <ul><li>Power BI, DAX<em>BI</em></li><li>SQL<em><span data-l="en">3 roles</span><span data-l="id">3 peran</span></em></li><li>Excel VBA<em><span data-l="en">automation</span><span data-l="id">otomasi</span></em></li><li class="more"><span data-l="en">+ 6 more</span><span data-l="id">+ 6 lainnya</span></li></ul></a>
       <a class="dim de" href="#education" data-k="education"><div class="thd"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><b>Education</b><span class="n">7</span></div>
         <ul><li><span data-l="en">Master's, CS</span><span data-l="id">S2 Ilmu Komputer</span><em>GPA 3.91</em></li><li><span data-l="en">Bachelor's, Informatics</span><span data-l="id">S1 Informatika</span><em>GPA 3.83</em></li><li class="more"><span data-l="en">+ 5 certificates</span><span data-l="id">+ 5 sertifikat</span></li></ul></a>
@@ -294,7 +303,6 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
         <div class="out"><h3><span data-l="en">Expenses by branch, January</span><span data-l="id">Biaya per cabang, Januari</span></h3><div id="bars"></div></div>
       </div>
     </div>
-    <p class="note"><span data-l="en">Sample data for illustration.</span><span data-l="id">Data contoh untuk ilustrasi.</span></p>
   </div>
 </section>
 
@@ -311,9 +319,8 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
   <div class="wrap">
     <p class="tn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><span>Experience</span></p>
     <h2><span data-l="en">Experience</span><span data-l="id">Pengalaman</span></h2>
-    <p class="lead"><span data-l="en">Every role on one scale, 2018 to today. Open a row for details.</span><span data-l="id">Semua peran pada satu skala, 2018 sampai sekarang. Buka baris untuk detail.</span></p>
-    <div class="keyrow"><span><i style="background:var(--key)"></i><span data-l="en">Current role</span><span data-l="id">Peran saat ini</span></span><span><i style="background:var(--rel)"></i><span data-l="en">Past roles</span><span data-l="id">Peran sebelumnya</span></span></div>
-    <div id="gantt"></div>
+    <p class="lead"><span data-l="en">From the most recent role back to 2018. The yellow node is where I work now.</span><span data-l="id">Dari peran terbaru mundur ke 2018. Titik kuning adalah tempat saya bekerja sekarang.</span></p>
+    <ol class="tl" id="tl"></ol>
   </div>
 </section>
 
@@ -330,12 +337,9 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
   <div class="wrap">
     <p class="tn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><span>Skills</span></p>
     <h2><span data-l="en">Skills, and where I used them</span><span data-l="id">Keahlian, dan di mana saya memakainya</span></h2>
-    <p class="lead"><span data-l="en">Tools against roles. A dot means the tool was part of that job.</span><span data-l="id">Tools terhadap peran. Titik berarti tools itu dipakai di pekerjaan tersebut.</span></p>
-    <div class="mx"><table class="pivot" id="pivot"></table></div>
-    <div class="also">
-      <div><b><span data-l="en">Also</span><span data-l="id">Juga</span></b>AI prompting, Microsoft Office Specialist (PowerPoint 2013)</div>
-      <div><b><span data-l="en">Languages</span><span data-l="id">Bahasa</span></b><span data-l="en">Indonesian, English</span><span data-l="id">Indonesia, Inggris</span></div>
-    </div>
+    <p class="lead"><span data-l="en">Grouped by the stage of a reporting pipeline, in the order the work happens. Under each tool: where I used it.</span><span data-l="id">Dikelompokkan menurut tahap pipeline pelaporan, sesuai urutan kerjanya. Di bawah tiap tools: di mana saya memakainya.</span></p>
+    <div class="sk" id="sk"></div>
+    <p class="langs"><b><span data-l="en">Languages</span><span data-l="id">Bahasa</span></b> <span data-l="en">Indonesian, English</span><span data-l="id">Indonesia, Inggris</span></p>
   </div>
 </section>
 
@@ -345,11 +349,16 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
       <p class="tn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><span>Education</span></p>
       <h2><span data-l="en">Education</span><span data-l="id">Pendidikan</span></h2>
       <div class="ed"><div class="top"><b><span data-l="en">Master's, Computer Science</span><span data-l="id">S2 Ilmu Komputer</span></b><span>09/2023 – 01/2025</span></div>
-        <p>Budi Luhur University, GPA <span class="gpa">3.91</span>/4.0</p>
-        <p><span data-l="en">Thesis: Detection of Fake News Using Machine Learning</span><span data-l="id">Tesis: Deteksi Berita Palsu dengan Machine Learning</span></p></div>
+        <p class="sch">Budi Luhur University</p>
+        <p class="gp">GPA <span class="gpa">3.91</span>/4.0</p>
+        <h3 class="th3"><span data-l="en">Thesis: Detection of Fake News Using Machine Learning</span><span data-l="id">Tesis: Deteksi Berita Palsu dengan Machine Learning</span></h3>
+        <p><span data-l="en">Text classification research on news articles, from data collection and cleaning to model comparison.</span><span data-l="id">Riset klasifikasi teks pada artikel berita, dari pengumpulan dan pembersihan data sampai perbandingan model.</span></p>
+        <div class="tags"><span>Machine learning</span><span>NLP</span><span>Text classification</span></div></div>
       <div class="ed"><div class="top"><b><span data-l="en">Bachelor's, Informatics Engineering</span><span data-l="id">S1 Teknik Informatika</span></b><span>09/2018 – 08/2022</span></div>
-        <p>Institut Teknologi PLN, GPA <span class="gpa">3.83</span>/4.0</p>
-        <p><span data-l="en">Final project: Chatbot for token purchasing</span><span data-l="id">Tugas akhir: Chatbot untuk pembelian token</span></p></div>
+        <p class="sch">Institut Teknologi PLN</p>
+        <p class="gp">GPA <span class="gpa">3.83</span>/4.0</p>
+        <h3 class="th3"><span data-l="en">Final project: Chatbot for Token Purchasing</span><span data-l="id">Tugas akhir: Chatbot untuk Pembelian Token</span></h3>
+        <p><span data-l="en">On campus I was also a lab assistant from 2019 to 2022, and in 2023 I came back to speak at the NLP workshop of the Intelligent Computing Laboratory.</span><span data-l="id">Di kampus saya juga menjadi asisten lab dari 2019 sampai 2022, dan pada 2023 kembali sebagai pembicara di workshop NLP Laboratorium Intelligent Computing.</span></p></div>
     </div>
     <div>
       <p class="tn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><span>Certificates</span></p>
@@ -463,11 +472,7 @@ const PROJ = [
    t:L("Report digitalization in Power BI","Digitalisasi laporan ke Power BI"),
    d:L("Worked with the Data Analytics team to move existing reports into Power BI.","Bekerja dengan tim Data Analytics untuk memindahkan laporan yang ada ke Power BI."),
    b:[L("Selected and prepared the source data","Memilih dan menyiapkan data sumber"),L("Built the dashboards and the presentation of results","Membangun dashboard dan materi presentasi hasilnya")],
-   tags:["Power BI","Data preparation"]},
-  {k:"ds", org:"Budi Luhur University", via:L("Master's thesis","Tesis S2"), yr:"2025",
-   t:L("Fake news detection with machine learning","Deteksi berita palsu dengan machine learning"),
-   d:L("Text classification research on news articles, from data collection and cleaning to model comparison. I later taught the same workflow, applied to sentiment analysis, in an NLP workshop at Institut Teknologi PLN.","Riset klasifikasi teks pada artikel berita, dari pengumpulan dan pembersihan data sampai perbandingan model. Alur yang sama, untuk analisis sentimen, saya ajarkan di workshop NLP di Institut Teknologi PLN."),
-   b:[], tags:["Machine learning","NLP","Text classification"]}
+   tags:["Power BI","Data preparation"]}
 ];
 $("#proj").innerHTML = PROJ.map(p => `<article>
   <div class="org"><b>${p.org}</b>${p.via}<br>${p.yr}<span class="cat"><span class="key" style="background:${CAT[p.k].c}"></span>${CAT[p.k].n}</span></div>
@@ -493,14 +498,22 @@ const ROLES = [
   {k:"ot", t:L("Volunteer","Relawan"), o:"Asian Para Games 2018 (INAPGOC)", c:"", s:m(2018,10), e:m(2018,11), d:"10/2018",
    b:[L("Guided local and foreign spectators and answered event questions","Memandu penonton lokal dan mancanegara serta menjawab pertanyaan acara"),L("Helped distribute food to event staff","Membantu distribusi makanan untuk staf acara")]}
 ];
-const pct = v => (v / END * 100).toFixed(2);
-const yrs = []; for (let y = 2018; y <= 2018 + Math.floor(END / 12); y++) yrs.push(`<span style="left:${pct((y - 2018) * 12)}%">${y % 2 === 0 ? y : ""}</span>`);
-$("#gantt").innerHTML = `<div class="ax"><div class="lab"></div><div class="yrs">${yrs.join("")}</div></div>` +
-  ROLES.map(r => `<details class="gr"><summary>
-    <div class="lab"><b>${r.t}</b><span>${r.o}${r.c ? ", " : ""}${r.c}</span><span class="d">${r.d}</span><span class="tog">${L("Details","Detail")}</span></div>
-    <div class="trk" aria-hidden="true"><i style="left:${pct(r.s)}%;width:${pct(r.e - r.s)}%;background:${r.e === NOW ? "var(--key)" : "var(--rel)"}"></i></div>
-  </summary><div class="more"><ul>${r.b.map(x => `<li>${x}</li>`).join("")}</ul></div></details>`).join("");
-
+const dur = n => {
+  if (n < 2) return "";
+  const y = Math.floor(n / 12), mo = n % 12;
+  return L([y && `${y} yr`, mo && `${mo} mo`].filter(Boolean).join(" "), [y && `${y} thn`, mo && `${mo} bln`].filter(Boolean).join(" "));
+};
+const MINOR = new Set([2, 6]);
+let lastY = null;
+$("#tl").innerHTML = ROLES.map((r, i) => {
+  const y = 2018 + Math.floor(r.s / 12), showY = y !== lastY; lastY = y;
+  const isNow = r.e === NOW, d = dur(r.e - r.s);
+  return `<li class="${isNow ? "now" : ""}${MINOR.has(i) ? " minor" : ""}">
+    <span class="yr">${showY ? y : ""}</span><span class="rail" aria-hidden="true"><i></i></span>
+    <div class="bd"><h3>${r.t}</h3><p class="org">${r.o}${r.c ? `<span>, ${r.c}</span>` : ""}</p>
+      <p class="meta"><span>${r.d}</span>${isNow ? `<b>${L("Current role","Peran saat ini")}</b>` : d ? `<b>${d}</b>` : ""}</p>
+      <ul>${r.b.map(x => `<li>${x}</li>`).join("")}</ul></div></li>`;
+}).join("");
 
 /* dashboards */
 const dash = $("#dash");
@@ -536,21 +549,26 @@ dash.querySelectorAll(".dl button").forEach(b => b.addEventListener("click", () 
 $("#live").addEventListener("click", () => { live = true; show(cur); });
 show(0);
 
-/* skills matrix */
-const COLS = [["Syberindo","2026"],["Bank Sinarmas","2023–25"],["Mitra Transformasi","2022–23"],["Comnets Plus","2021"],[L("Tableau Public & study","Tableau Public & studi"), L("own work","karya sendiri")]];
-const PIV = [
-  ["Power BI", ["Data model", "", "Dashboards", "", ""]],
-  ["DAX", ["KPI measures", "", "", "", ""]],
-  ["Tableau", ["", "Dashboards", "", "", L("10 public","10 publik")]],
-  ["Looker Studio", ["", "Dashboards", "", "", ""]],
-  ["Excel & VBA Macro", ["", L("Report automation","Otomasi laporan"), "", "", ""]],
-  ["SQL", ["DBeaver", "SQL Server", "", "SQL Server", ""]],
-  ["Python", ["", "", "", "", L("Bootcamps, NLP","Bootcamp, NLP")]],
-  ["ArcGIS", ["", "", "", L("Network planning","Perencanaan jaringan"), ""]],
-  ["PowerPoint", ["", "", L("Result decks","Materi presentasi"), "", ""]]
+/* skills by pipeline stage */
+const TBL = `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg>`;
+const SK = [
+  {h:L("Prepare data","Siapkan data"), w:L("Pull, clean and shape the source data.","Tarik, bersihkan dan bentuk data sumber."), i:[
+    ["SQL", ["Syberindo (DBeaver)", "Bank Sinarmas (SQL Server)", "Comnets Plus (SQL Server)"]],
+    ["Excel", ["Bank Sinarmas"]],
+    ["Python", [L("Data science bootcamps","Bootcamp data science"), L("NLP workshop","Workshop NLP")]]]},
+  {h:L("Model & measure","Model & ukur"), w:L("Relate the tables and define the numbers.","Hubungkan tabel dan definisikan angkanya."), i:[
+    ["Power BI", ["Syberindo", "Mitra Transformasi"]],
+    ["DAX", [L("Syberindo, finance KPIs","Syberindo, KPI keuangan")]]]},
+  {h:L("Visualize & present","Visualisasi & presentasi"), w:L("Turn the numbers into something people use.","Ubah angka menjadi sesuatu yang dipakai orang."), i:[
+    ["Tableau", ["Bank Sinarmas", L("10 public dashboards","10 dashboard publik")]],
+    ["Looker Studio", ["Bank Sinarmas"]],
+    ["PowerPoint", ["Mitra Transformasi", {c:L("MOS certified","Bersertifikat MOS")}]]]},
+  {h:L("Automate","Otomasi"), w:L("Make the report run again without me.","Buat laporan berjalan ulang tanpa saya."), i:[
+    ["VBA Macro", [L("Bank Sinarmas, accounting reports","Bank Sinarmas, laporan akuntansi")]],
+    ["AI Prompting", []]]}
 ];
-$("#pivot").innerHTML = `<thead><tr><th>${L("Tool","Tools")}</th>${COLS.map(([n, y]) => `<th>${n}<small>${y}</small></th>`).join("")}<th style="text-align:right">${L("Roles","Peran")}</th></tr></thead>
-<tbody>${PIV.map(([n, cells]) => `<tr><th>${n}</th>${cells.map(v => v ? `<td class="x">${v}</td>` : `<td></td>`).join("")}<td class="t">${cells.filter(Boolean).length}</td></tr>`).join("")}</tbody>`;
+$("#sk").innerHTML = SK.map((g, i) => `<div class="st"><div class="thd"><em>${i + 1}</em><b>${g.h}</b></div><p class="what">${g.w}</p>
+  <ul>${g.i.map(([n, at]) => `<li><b>${n}</b>${at.length ? `<div class="at">` : ""}${at.length ? at.map(a => typeof a === "object" ? `<span class="cert">${a.c}</span>` : `<span>${a}</span>`).join("") + "</div>" : ""}</li>`).join("")}</ul></div>`).join("");
 
 /* certificates */
 const CERT = [["Korea-ASEAN Digital Academy","11/2025"],["Microsoft Certified: Azure AI Fundamentals","07/2022"],["Python Data Science: Machine Learning & Public Opinion Analysis Bootcamp","01/2022"],["Python: Data Science Bootcamp","04/2021"],["Microsoft Office Specialist: PowerPoint 2013","02/2019"]];
