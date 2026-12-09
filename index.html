@@ -70,10 +70,14 @@ nav .wrap{display:flex;align-items:center;gap:22px;min-height:58px}
 h1{font-size:clamp(36px,5.6vw,76px);font-weight:800;letter-spacing:-.03em;line-height:.95}
 .role{margin:10px 0 0;font-size:clamp(17px,1.8vw,21px);color:var(--mute)}
 .role b{color:var(--ink);font-weight:600}
-.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));border-top:1px solid var(--line)}
-.fields div{padding:10px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
-.fields div>span:first-child{display:block;color:var(--dim);font-size:13px}
-.fields .pk>span:first-child{color:var(--key)}
+.why{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.why>p{margin:0;padding:16px clamp(16px,2.4vw,28px)}
+.say{color:var(--mute);font-size:16px;align-self:center}
+.ms{border-left:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.ms .mn{color:var(--key);font-size:13px}
+.ms b{font-family:"Funnel Display",sans-serif;font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1.1;white-space:nowrap}
+.ms .mc{color:var(--dim);font-size:13px;line-height:1.4}
+@media(max-width:700px){.why{grid-template-columns:minmax(0,1fr)}.ms{border-left:0;border-top:1px solid var(--line)}}
 .fact .act{display:flex;flex-wrap:wrap;gap:10px;padding:12px 14px}
 .dim{position:relative;z-index:1;display:block;text-decoration:none;background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden;align-self:start;box-shadow:0 0 0 6px var(--bg)}
 .dim:hover,.dim:focus-visible{border-color:var(--key)}
@@ -82,7 +86,6 @@ h1{font-size:clamp(36px,5.6vw,76px);font-weight:800;letter-spacing:-.03em;line-h
 .dim li em{font-style:normal;color:var(--dim);white-space:nowrap}
 .dim li.more{color:var(--rel)}
 .da{grid-area:a}.db{grid-area:b}.dc{grid-area:c}.dd{grid-area:d}.de{grid-area:e}.dg{grid-area:g}
-.mnote{margin:22px 0 0;color:var(--dim);font-size:14px;text-align:center}
 @media(max-width:760px){
   .model{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"f f" "a b" "c d" "e g";gap:14px}
   .model>svg{display:none}
@@ -95,6 +98,8 @@ h1{font-size:clamp(36px,5.6vw,76px);font-weight:800;letter-spacing:-.03em;line-h
 
 /* sections */
 .band{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line)}
+.band h2{margin-bottom:30px}
+.band h2+.lead{margin-top:-18px}
 #demo h2{margin-bottom:28px}
 
 /* power query demo */
@@ -136,6 +141,25 @@ table.raw{width:100%;border-collapse:collapse;font-size:15px}
 .note{font-size:14px;color:var(--dim);margin:14px 0 0}
 @media(max-width:900px){.pq{grid-template-columns:minmax(0,1fr)}.as{border-right:0;border-bottom:1px solid var(--line)}.as ol{grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}}
 @media(max-width:700px){.pv2{grid-template-columns:minmax(0,1fr)}.pv2>div+div{border-left:0;border-top:1px solid var(--line)}}
+
+/* featured case */
+.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);align-items:center;padding:8px 0 48px}
+.feat .org{margin:0 0 10px;color:var(--mute);font-size:15px}
+.feat .org b{color:var(--ink);font-weight:600;margin-right:10px}
+.feat h3{font-family:"Funnel Display",sans-serif;font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.01em}
+.feat p{color:var(--mute);max-width:60ch}
+.feat .tags{margin-top:14px}
+.ba{display:grid;gap:26px}
+.ba .r{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline}
+.ba .l{color:var(--mute);font-size:15px}
+.ba .v{font-family:"Funnel Display",sans-serif;font-weight:800;font-size:clamp(40px,5.4vw,68px);line-height:1;justify-self:end;white-space:nowrap}
+.ba .now .v{color:var(--key)}
+.ba .t{grid-column:1/-1;height:14px;background:var(--pan2);border-radius:7px;overflow:hidden}
+.ba .t i{display:block;height:100%;background:var(--dim);border-radius:7px}
+.ba .now .t i{background:var(--key)}
+.ba small{grid-column:1/-1;color:var(--dim);font-size:14px}
+.ba .sc{margin:0;color:var(--dim);font-size:13px}
+@media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}}
 
 /* projects */
 .proj{border-top:1px solid var(--line)}
@@ -193,9 +217,9 @@ table.raw{width:100%;border-collapse:collapse;font-size:15px}
 @media(max-width:900px){.dv{grid-template-columns:minmax(0,1fr)}.dl{max-height:none;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}}
 
 /* skills by pipeline stage */
-.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--pan)}
-.st{border-right:1px solid var(--line);display:flex;flex-direction:column}
-.st:last-child{border-right:0}
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 0;margin-top:8px}
+.st{border-left:1px solid var(--line);display:flex;flex-direction:column}
+.st .thd{background:none;border-bottom:0;padding-left:16px}
 .st .thd{gap:10px}
 .st .thd em{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--rel);font-size:13px;font-weight:600;flex:none}
 .st p.what{margin:0;padding:12px 16px 4px;color:var(--dim);font-size:14px;line-height:1.45}
@@ -209,8 +233,8 @@ table.raw{width:100%;border-collapse:collapse;font-size:15px}
 .st .at>span.none{background:none;padding:0;color:var(--dim)}
 .langs{margin:24px 0 0;color:var(--mute)}
 .langs b{color:var(--ink);font-weight:600;margin-right:6px}
-@media(max-width:1000px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(2){border-right:0}.st:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}.st{border-right:0;border-bottom:1px solid var(--line)}.st:last-child{border-bottom:0}}
+@media(max-width:1000px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}}
 
 /* education */
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px 64px}
@@ -259,20 +283,18 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
       <a class="dim da" href="#experience" data-k="experience"><div class="thd"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><b>Experience</b><span class="n">7</span></div>
         <ul><li>Data Analyst<em>2026</em></li><li>Junior Analyst, Bank Sinarmas<em>2023–25</em></li><li>Data Scientist<em>2022–23</em></li><li class="more"><span data-l="en">+ 4 more</span><span data-l="id">+ 4 lainnya</span></li></ul></a>
       <a class="dim db" href="#work" data-k="work"><div class="thd"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><b>Work</b><span class="n">3</span></div>
-        <ul><li><span data-l="en">Finance dashboards</span><span data-l="id">Dashboard keuangan</span><em>Power BI</em></li><li><span data-l="en">Report automation</span><span data-l="id">Otomasi laporan</span><em>VBA</em></li><li><span data-l="en">Report digitalization</span><span data-l="id">Digitalisasi laporan</span><em>Power BI</em></li></ul></a>
+        <ul><li><span data-l="en">Financial reports, 1 file</span><span data-l="id">Laporan keuangan, 1 file</span><em>VBA</em></li><li><span data-l="en">Budget, cash flow, AR/AP</span><span data-l="id">Budget, cash flow, AR/AP</span><em>Power BI</em></li><li><span data-l="en">Pertamina reports</span><span data-l="id">Laporan Pertamina</span><em>Power BI</em></li></ul></a>
       <a class="dim dc" href="#dashboards" data-k="dashboards"><div class="thd"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><b>Dashboards</b><span class="n">10</span></div>
         <ul><li>Global Life Expectancy<em>Tableau</em></li><li>HR Attrition<em>Tableau</em></li><li>Hotel Performance<em>Tableau</em></li><li class="more"><span data-l="en">+ 7 more</span><span data-l="id">+ 7 lainnya</span></li></ul></a>
       <div class="fact" id="fact">
-        <div class="thd"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><b>Rahmat_Dipo_Setyadin</b><span class="n"><span data-l="en">fact table</span><span data-l="id">tabel fakta</span></span></div>
+        <div class="thd"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><b>Rahmat_Dipo_Setyadin</b></div>
         <div class="fbody">
           <img src="assets/photo.jpg" alt="Portrait of Rahmat Dipo Setyadin" width="128" height="128">
           <div><h1>Rahmat Dipo Setyadin</h1><p class="role"><b>Data Analyst | Report Automation</b></p></div>
         </div>
-        <div class="fields">
-          <div class="pk"><span><span data-l="en">key: based in</span><span data-l="id">key: domisili</span></span><span data-l="en">South Jakarta</span><span data-l="id">Jakarta Selatan</span></div>
-          <div><span><span data-l="en">experience</span><span data-l="id">pengalaman</span></span><span data-l="en">About 3 years</span><span data-l="id">Sekitar 3 tahun</span></div>
-          <div><span><span data-l="en">focus</span><span data-l="id">fokus</span></span><span data-l="en">Finance & accounting reports</span><span data-l="id">Laporan keuangan & akuntansi</span></div>
-          <div><span><span data-l="en">degree</span><span data-l="id">pendidikan</span></span><span data-l="en">Master's, Computer Science</span><span data-l="id">S2 Ilmu Komputer</span></div>
+        <div class="why">
+          <p class="say"><span data-l="en">I don't like spending time on work that repeats itself, so I automate it. SQL pulls the data; Power BI and VBA turn it into reports that run on their own.</span><span data-l="id">Saya tidak suka membuang waktu untuk pekerjaan yang berulang, jadi saya otomasi. SQL menarik datanya; Power BI dan VBA mengubahnya jadi laporan yang berjalan sendiri.</span></p>
+          <p class="ms"><span class="mn">[Report time]</span><b>&gt;4 <span data-l="en">hours</span><span data-l="id">jam</span> &rarr; &lt;20 <span data-l="en">min</span><span data-l="id">menit</span></b><span class="mc"><span data-l="en">Daily, monthly and yearly financial reports, Bank Sinarmas</span><span data-l="id">Laporan keuangan harian, bulanan dan tahunan, Bank Sinarmas</span></span></p>
         </div>
         <div class="act">
           <a class="btn main" href="#contact"><span data-l="en">Contact me</span><span data-l="id">Hubungi saya</span></a>
@@ -287,7 +309,6 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
       <a class="dim dg" href="#contact" data-k="contact"><div class="thd"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><b>Contact</b><span class="n">3</span></div>
         <ul><li>Email</li><li>LinkedIn</li><li>Tableau Public</li></ul></a>
     </div>
-    <p class="mnote"><span data-l="en">Every table links to its section, related one-to-many to me.</span><span data-l="id">Setiap tabel adalah link ke bagiannya, berelasi one-to-many dengan saya.</span></p>
   </div>
 </header>
 
@@ -308,36 +329,41 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
 
 <section class="band" id="work">
   <div class="wrap">
-    <p class="tn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><span>Work</span></p>
     <h2><span data-l="en">Selected work</span><span data-l="id">Proyek pilihan</span></h2>
-    <p class="lead"><span data-l="en">Client data stays private, so these describe the problem and the approach rather than the numbers.</span><span data-l="id">Data klien bersifat rahasia, jadi yang dijelaskan adalah masalah dan pendekatannya, bukan angkanya.</span></p>
+    <article class="feat">
+      <div class="ft">
+        <p class="org"><b>Bank Sinarmas</b><span data-l="en">Accounting Division, 2023–2025</span><span data-l="id">Divisi Akuntansi, 2023–2025</span></p>
+        <h3><span data-l="en">Daily, monthly and yearly financial reports, from many Excel files to one</span><span data-l="id">Laporan keuangan harian, bulanan dan tahunan, dari banyak file Excel jadi satu</span></h3>
+        <p><span data-l="en">Each report used to be stitched together by hand from a pile of separate workbooks. I wrote VBA macros that pull the data, clean and standardize it, and build the finished report in a single file. I did the same for many other recurring reports.</span><span data-l="id">Setiap laporan dulu dirangkai manual dari banyak workbook terpisah. Saya menulis macro VBA yang menarik data, membersihkan dan menstandarkannya, lalu menyusun laporan jadi dalam satu file. Cara yang sama saya terapkan ke banyak laporan rutin lainnya.</span></p>
+        <div class="tags"><span>Excel VBA</span><span>SQL Server</span><span>Tableau</span><span>Looker Studio</span></div>
+      </div>
+      <div class="ba" role="img" aria-label="Time to produce the report: more than 4 hours before, under 20 minutes after">
+        <div class="r"><span class="l"><span data-l="en">Before</span><span data-l="id">Sebelum</span></span><span class="v">&gt;4 <span data-l="en">hours</span><span data-l="id">jam</span></span><span class="t"><i style="width:100%"></i></span><small><span data-l="en">many Excel files, assembled by hand</span><span data-l="id">banyak file Excel, dirangkai manual</span></small></div>
+        <div class="r now"><span class="l"><span data-l="en">After</span><span data-l="id">Sesudah</span></span><span class="v">&lt;20 <span data-l="en">min</span><span data-l="id">menit</span></span><span class="t"><i style="width:8.33%"></i></span><small><span data-l="en">one file, one macro run</span><span data-l="id">satu file, sekali jalankan macro</span></small></div>
+      </div>
+    </article>
     <div class="proj" id="proj"></div>
   </div>
 </section>
 
 <section class="band" id="experience">
   <div class="wrap">
-    <p class="tn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><span>Experience</span></p>
     <h2><span data-l="en">Experience</span><span data-l="id">Pengalaman</span></h2>
-    <p class="lead"><span data-l="en">From the most recent role back to 2018. The yellow node is where I work now.</span><span data-l="id">Dari peran terbaru mundur ke 2018. Titik kuning adalah tempat saya bekerja sekarang.</span></p>
     <ol class="tl" id="tl"></ol>
   </div>
 </section>
 
 <section class="band" id="dashboards">
   <div class="wrap">
-    <p class="tn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><span>Dashboards</span></p>
     <h2>Dashboards</h2>
-    <p class="lead"><span data-l="en">Dashboards I published on Tableau Public. Pick one from the list, then make it interactive to filter and explore it right here.</span><span data-l="id">Dashboard yang saya publikasikan di Tableau Public. Pilih dari daftar, lalu jadikan interaktif untuk memfilter dan menjelajahinya langsung di sini.</span></p>
+    <p class="lead"><span data-l="en">My work on Tableau Public. Pick one, then make it interactive to explore it here.</span><span data-l="id">Karya saya di Tableau Public. Pilih satu, lalu jadikan interaktif untuk menjelajahinya di sini.</span></p>
     <div id="dash"></div>
   </div>
 </section>
 
 <section class="band" id="skills">
   <div class="wrap">
-    <p class="tn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><span>Skills</span></p>
     <h2><span data-l="en">Skills, and where I used them</span><span data-l="id">Keahlian, dan di mana saya memakainya</span></h2>
-    <p class="lead"><span data-l="en">Grouped by the stage of a reporting pipeline, in the order the work happens. Under each tool: where I used it.</span><span data-l="id">Dikelompokkan menurut tahap pipeline pelaporan, sesuai urutan kerjanya. Di bawah tiap tools: di mana saya memakainya.</span></p>
     <div class="sk" id="sk"></div>
     <p class="langs"><b><span data-l="en">Languages</span><span data-l="id">Bahasa</span></b> <span data-l="en">Indonesian, English</span><span data-l="id">Indonesia, Inggris</span></p>
   </div>
@@ -346,7 +372,6 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
 <section class="band" id="education">
   <div class="wrap two">
     <div>
-      <p class="tn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><span>Education</span></p>
       <h2><span data-l="en">Education</span><span data-l="id">Pendidikan</span></h2>
       <div class="ed"><div class="top"><b><span data-l="en">Master's, Computer Science</span><span data-l="id">S2 Ilmu Komputer</span></b><span>09/2023 – 01/2025</span></div>
         <p class="sch">Budi Luhur University</p>
@@ -361,7 +386,6 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
         <p><span data-l="en">On campus I was also a lab assistant from 2019 to 2022, and in 2023 I came back to speak at the NLP workshop of the Intelligent Computing Laboratory.</span><span data-l="id">Di kampus saya juga menjadi asisten lab dari 2019 sampai 2022, dan pada 2023 kembali sebagai pembicara di workshop NLP Laboratorium Intelligent Computing.</span></p></div>
     </div>
     <div>
-      <p class="tn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><span>Certificates</span></p>
       <h2><span data-l="en">Certificates</span><span data-l="id">Sertifikat</span></h2>
       <div id="cert"></div>
     </div>
@@ -370,8 +394,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
 
 <section class="band contact" id="contact">
   <div class="wrap">
-    <p class="tn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><span>Contact</span></p>
-    <h2><span data-l="en">Hiring for data or reporting work? Let's talk.</span><span data-l="id">Butuh analis data atau otomasi laporan? Mari ngobrol.</span></h2>
+    <h2><span data-l="en">Have reports that take your team hours? Let's automate them.</span><span data-l="id">Punya laporan yang menyita waktu tim berjam-jam? Ayo kita otomasi.</span></h2>
     <a class="mail" href="mailto:rahmatdipo62@gmail.com">rahmatdipo62@gmail.com</a>
     <div class="row2">
       <a class="btn main" href="mailto:rahmatdipo62@gmail.com"><span data-l="en">Send an email</span><span data-l="id">Kirim email</span></a>
@@ -459,24 +482,18 @@ const CAT = {bi:{c:"var(--rel)",n:""}, au:{c:"var(--rel)",n:""}, ds:{c:"var(--re
 
 /* projects */
 const PROJ = [
-  {k:"bi", org:"Elnusa Petrofin", via:L("via PT Santai Berkualitas Syberindo","melalui PT Santai Berkualitas Syberindo"), yr:"2026",
-   t:L("Finance dashboards in Power BI","Dashboard keuangan di Power BI"),
-   d:L("The Finance Division needed its KPIs in one place instead of scattered reports. I run the full cycle, from first interview to user guide.","Divisi Keuangan butuh KPI di satu tempat, bukan tersebar di banyak laporan. Saya mengerjakan siklus penuh, dari wawancara awal sampai panduan pengguna."),
-   b:[L("Gathered reporting needs with finance users","Mengumpulkan kebutuhan laporan dari user keuangan"),L("Pulled and shaped data with SQL in DBeaver","Menarik dan menyiapkan data dengan SQL di DBeaver"),L("Built the data model and DAX measures for financial KPIs","Membangun data model dan measure DAX untuk KPI keuangan"),L("Designed layouts with slicers and drill-through, then wrote user guides","Mendesain layout dengan slicer dan drill-through, lalu menulis panduan pengguna")],
+  {org:"Elnusa Petrofin", via:L("via PT Santai Berkualitas Syberindo","melalui PT Santai Berkualitas Syberindo"), yr:L("2026, ongoing","2026, berjalan"),
+   t:L("Finance dashboards: budget, cash flow, AR and AP","Dashboard keuangan: budget, cash flow, AR dan AP"),
+   d:L("Power BI dashboards for the Finance Division covering budget management, cash flow, and outstanding receivables and payables. I take each one from the first interview with finance users to the user guide.","Dashboard Power BI untuk Divisi Keuangan: budget management, cash flow, serta outstanding piutang (AR) dan utang (AP). Saya mengerjakan tiap dashboard dari wawancara pertama dengan user keuangan sampai panduan pengguna."),
+   b:[L("Pull and shape finance data with SQL in DBeaver","Menarik dan menyiapkan data keuangan dengan SQL di DBeaver"),L("Data model and DAX measures for the financial KPIs","Data model dan measure DAX untuk KPI keuangan"),L("Slicers and drill-through so users can go from totals to detail","Slicer dan drill-through supaya user bisa turun dari total ke detail")],
    tags:["Power BI","DAX","SQL","DBeaver"]},
-  {k:"au", org:"Bank Sinarmas", via:L("Accounting Division","Divisi Akuntansi"), yr:"2023–2025",
-   t:L("Accounting report automation","Otomasi laporan akuntansi"),
-   d:L("Recurring accounting reports were assembled by hand. I wrote VBA macros that take the raw pull all the way to the finished report users asked for.","Laporan akuntansi rutin disusun manual. Saya menulis macro VBA yang memproses data mentah sampai menjadi laporan akhir yang diminta user."),
-   b:[L("Macros that pull, clean, standardize and select data","Macro untuk menarik, membersihkan, menstandarkan dan memilih data"),L("Moved manual reports to Tableau and Looker Studio dashboards","Memindahkan laporan manual ke dashboard Tableau dan Looker Studio"),L("Ad-hoc requests in SQL Server and data quality checks across reports","Permintaan ad-hoc dengan SQL Server dan pengecekan kualitas data antar laporan")],
-   tags:["Excel VBA","SQL Server","Tableau","Looker Studio"]},
-  {k:"bi", org:"Pertamina", via:L("via PT Mitra Transformasi Digital","melalui PT Mitra Transformasi Digital"), yr:"2022–2023",
-   t:L("Report digitalization in Power BI","Digitalisasi laporan ke Power BI"),
-   d:L("Worked with the Data Analytics team to move existing reports into Power BI.","Bekerja dengan tim Data Analytics untuk memindahkan laporan yang ada ke Power BI."),
-   b:[L("Selected and prepared the source data","Memilih dan menyiapkan data sumber"),L("Built the dashboards and the presentation of results","Membangun dashboard dan materi presentasi hasilnya")],
-   tags:["Power BI","Data preparation"]}
+  {org:"Pertamina", via:L("via PT Mitra Transformasi Digital","melalui PT Mitra Transformasi Digital"), yr:"2022–2023",
+   t:L("Moving reports into Power BI","Memindahkan laporan ke Power BI"),
+   d:L("With the Data Analytics team, I selected and prepared the source data, built the dashboards and presented the results.","Bersama tim Data Analytics, saya memilih dan menyiapkan data sumber, membangun dashboard dan mempresentasikan hasilnya."),
+   b:[], tags:["Power BI","Data preparation"]}
 ];
 $("#proj").innerHTML = PROJ.map(p => `<article>
-  <div class="org"><b>${p.org}</b>${p.via}<br>${p.yr}<span class="cat"><span class="key" style="background:${CAT[p.k].c}"></span>${CAT[p.k].n}</span></div>
+  <div class="org"><b>${p.org}</b>${p.via}<br>${p.yr}</div>
   <div><h3>${p.t}</h3><p>${p.d}</p>${p.b.length ? `<ul>${p.b.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}</div>
   <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div></article>`).join("");
 
