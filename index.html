@@ -635,7 +635,7 @@ const stage = n => {
   $("#mcode").textContent = STEPS[n][1];
 };
 /* autoplay: loops while the panel is on screen; a click on a step pauses it */
-const STEP_MS = 1300, HOLD_MS = 3200;
+const STEP_MS = 2200, HOLD_MS = 5000;
 let playing = !reduce, visible = false;
 const runBtn = $("#run");
 const setBtn = () => runBtn.innerHTML = playing ? L("Pause","Jeda") : L("Play steps","Putar langkah");
