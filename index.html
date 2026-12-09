@@ -526,11 +526,17 @@ cp.addEventListener("click", async () => {
 /* active sheet tab follows scroll */
 const tabs = [...document.querySelectorAll("#tabs a")];
 const secs = tabs.map(a => document.querySelector(a.getAttribute("href")));
+const tabBar = $("#tabs");
+let onTab = -1;
 const spy = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   const i = secs.indexOf(e.target);
+  if (i === onTab) return;
+  onTab = i;
   tabs.forEach((a, k) => a.classList.toggle("on", k === i));
-  tabs[i].scrollIntoView({block: "nearest", inline: "nearest"});
+  // only slide the tab strip sideways; never touch the page's own scroll
+  const a = tabs[i], x = a.offsetLeft - tabBar.offsetLeft;
+  if (x < tabBar.scrollLeft || x + a.offsetWidth > tabBar.scrollLeft + tabBar.clientWidth) tabBar.scrollLeft = x - 8;
 }), {rootMargin: "-45% 0px -50% 0px"});
 secs.forEach(s => s && spy.observe(s));
 
