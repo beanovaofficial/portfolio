@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rahmat Dipo Setyadin</title>
+<meta name="claude:search" content="Bilingual (English and Indonesian) portfolio website for a data analyst focused on report automation, styled like a spreadsheet workbook at night with a formula bar, column letters, row numbers and sheet tabs. It runs a demo that cleans a messy table into a report, shows a colour-coded career timeline, a skills pivot table, embedded Tableau Public dashboards, education and contact. Resembles an Excel or analyst portfolio site.">
+<meta name="description" content="Rahmat Dipo Setyadin, Data Analyst focused on report automation with Power BI, DAX, SQL, VBA and Tableau. Based in South Jakarta, Indonesia.">
+<meta property="og:title" content="Rahmat Dipo Setyadin, Data Analyst | Report Automation">
+<meta property="og:description" content="Power BI, DAX, SQL, VBA Macro and Tableau. Turning manual reports into dashboards that update themselves.">
+<meta property="og:image" content="https://dipo.kawanlive.id/assets/photo.jpg">
+<link rel="canonical" href="https://dipo.kawanlive.id/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315181e'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%236e9bd1' stroke-width='3'/%3E%3Crect x='23' y='23' width='6' height='6' fill='%236e9bd1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working analyst's workbook, opened at night; precise, plain, a little playful in the details.
+   IDEA: the page is a spreadsheet: formula bar, column letters, row numbers, sheet tabs, a selected cell.
+   PICTURE: the name sits inside a live cell selection; below it a sheet cleans raw rows into a report, step by step, with the real formula/SQL/VBA/DAX in the formula bar.
+   COLOUR and TYPE: graphite #15181e grid, ink #eceff4; Tableau 10 series colours, each one a category of work. Archivo, wide for the name, normal for text.
+   LAYOUT: tabs as navigation; every section is a sheet with a gutter of row numbers; colour only ever encodes a category. */
+:root{color-scheme:dark;--bg:#15181e;--cell:#1b1f27;--grid:#262c37;--hd:#1f242d;--ink:#eceff4;--mute:#a2abba;--dim:#6f7888;
+  --bi:#6e9bd1;--au:#f28e2b;--ds:#76b7b2;--te:#edc948;--ot:#8a93a3;--sel:#6e9bd1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip;font-variant-numeric:tabular-nums}
+html[data-lang=en] [data-l=id],html[data-lang=id] [data-l=en]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,46px);font-weight:750;font-variation-settings:"wdth" 112;letter-spacing:-.015em}
+h3{font-size:19px;font-weight:650;line-height:1.3}
+.lead{color:var(--mute);max-width:62ch;margin:10px 0 32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--grid);background:var(--cell);color:var(--ink);text-decoration:none;font:inherit;font-size:15px;font-weight:550;cursor:pointer;border-radius:4px}
+.btn:hover{border-color:var(--dim)}
+.btn.main{background:var(--sel);border-color:var(--sel);color:#0f1420}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:baseline}
+
+/* sheet tabs nav */
+nav{position:sticky;top:0;z-index:9;background:var(--hd);border-bottom:1px solid var(--grid)}
+nav .wrap{display:flex;align-items:stretch;gap:2px;min-height:52px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-right:auto;align-items:flex-end}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;color:var(--mute);font-size:14px;padding:10px 14px 9px;border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{background:var(--bg);color:var(--ink);border-color:var(--grid);box-shadow:inset 0 2px 0 var(--sel)}
+.lang{display:flex;align-self:center;border:1px solid var(--grid);border-radius:4px;overflow:hidden;flex:none;margin-left:10px}
+.lang button{all:unset;cursor:pointer;min-width:42px;min-height:34px;text-align:center;font-size:13px;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:650}
+.lang button:focus-visible{outline:2px solid var(--sel);outline-offset:-2px}
+
+/* formula bar */
+.fx{display:grid;grid-template-columns:auto auto minmax(0,1fr);border:1px solid var(--grid);background:var(--cell);font-size:15px;border-radius:4px 4px 0 0}
+.fx>*{padding:8px 12px;border-right:1px solid var(--grid);white-space:nowrap}
+.fx .nm{color:var(--mute);min-width:64px;text-align:center}
+.fx i{font-style:italic;color:var(--dim);font-family:Georgia,serif}
+.fx code{font:inherit;color:var(--ink);overflow:hidden;text-overflow:ellipsis;border-right:0}
+
+/* sheet grid (hero) */
+.hero{padding:clamp(18px,3vw,36px) 0 clamp(32px,5vw,64px)}
+.sheet{border:1px solid var(--grid);border-top:0;--g:44px}
+.cols,.r{display:grid;grid-template-columns:var(--g) minmax(0,1fr)}
+.cols{background:var(--hd);border-bottom:1px solid var(--grid);font-size:12px;color:var(--dim)}
+.cols>span:first-child{border-right:1px solid var(--grid)}
+.letters{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.letters span{text-align:center;padding:4px 0;border-right:1px solid var(--grid)}
+.letters span.hl{background:#2a3446;color:var(--ink)}
+.r{border-bottom:1px solid var(--grid)}
+.r:last-child{border-bottom:0}
+.rn{background:var(--hd);border-right:1px solid var(--grid);font-size:12px;color:var(--dim);text-align:center;padding-top:10px}
+.rn.hl{background:#2a3446;color:var(--ink)}
+.c{padding:10px clamp(10px,1.6vw,20px);background-image:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),var(--grid) calc(100%/12 - 1px) calc(100%/12));background-size:100% 100%}
+.c.plain{background:var(--bg)}
+.selbox{position:relative;outline:2px solid var(--sel);outline-offset:-2px;background-color:rgba(110,155,209,.07)}
+.selbox::after{content:"";position:absolute;right:-5px;bottom:-5px;width:9px;height:9px;background:var(--sel);border:2px solid var(--bg)}
+.name{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2.4vw,28px);align-items:center;padding-block:clamp(14px,2.4vw,28px)}
+.name img{width:clamp(72px,10vw,132px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;background:#fff;border:2px solid var(--grid)}
+h1{font-size:clamp(38px,7.6vw,108px);font-weight:800;font-variation-settings:"wdth" 118;letter-spacing:-.02em;line-height:.92}
+h1 span{display:block}
+.role{font-size:clamp(17px,1.9vw,22px);color:var(--mute);margin:0}
+.role b{color:var(--ink);font-weight:600}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 40px;align-items:center}
+.intro p{margin:0;color:var(--mute);max-width:62ch;font-size:17px}
+.intro p b{color:var(--ink);font-weight:550}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}.cta{justify-content:flex-start}.letters{grid-template-columns:repeat(6,minmax(0,1fr))}.letters span:nth-child(n+7){display:none}.c{background-image:repeating-linear-gradient(90deg,transparent 0 calc(100%/6 - 1px),var(--grid) calc(100%/6 - 1px) calc(100%/6))}.sheet{--g:30px}}
+
+/* sections */
+.band{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--grid)}
+.ref{color:var(--dim);font-size:14px;margin:0 0 8px;font-variant-numeric:tabular-nums}
+
+/* demo workbook */
+.wb{border:1px solid var(--grid);background:var(--cell);border-radius:6px;overflow:hidden}
+.wb .fx{border:0;border-bottom:1px solid var(--grid);border-radius:0}
+.wb .fx code{transition:color .3s}
+.wbody{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.wbody>div{padding:clamp(14px,2vw,24px)}
+.wbody>div+div{border-left:1px solid var(--grid)}
+@media(max-width:820px){.wbody{grid-template-columns:minmax(0,1fr)}.wbody>div+div{border-left:0;border-top:1px solid var(--grid)}}
+table.raw{width:100%;border-collapse:collapse;font-size:15px}
+.raw th{font-weight:500;color:var(--dim);font-size:12px;text-align:left;padding:4px 8px;background:var(--hd);border:1px solid var(--grid)}
+.raw td{padding:6px 8px;border:1px solid var(--grid);white-space:nowrap;transition:color .4s,opacity .4s}
+.raw td.n{color:var(--dim);font-size:12px;text-align:center;background:var(--hd);width:32px;padding:6px 0}
+.raw td:last-child,.raw th:last-child{text-align:right}
+.raw tr.bad td:not(.n){color:var(--au);text-decoration:line-through;opacity:.6}
+.raw tr.gone{display:none}
+.raw td.fix{color:var(--ink)}
+.raw td.messy{color:#c7b9a3;font-style:italic}
+.out h3{font-size:15px;font-weight:550;color:var(--mute);margin-bottom:14px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:3px 12px;align-items:center;font-size:15px}
+.bar .t{height:22px;background:var(--grid);overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;background:var(--bi);transition:width .9s cubic-bezier(.3,.7,.2,1)}
+.bar .v{grid-column:2;color:var(--mute);font-size:14px;white-space:nowrap}
+.wait{color:var(--dim);font-size:15px;padding:16px 0;margin:0}
+.total{margin-top:16px;padding-top:10px;border-top:1px solid var(--grid);display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--mute)}
+.total b{color:var(--ink);white-space:nowrap}
+.steps{display:flex;gap:2px;background:var(--hd);border-top:1px solid var(--grid);padding:0 8px;overflow-x:auto;align-items:center}
+.steps button{all:unset;cursor:pointer;flex:none;font-size:14px;color:var(--dim);padding:10px 14px;border-top:2px solid transparent;margin-top:-1px}
+.steps button.on{color:var(--ink);background:var(--cell);border-top-color:var(--au)}
+.steps button:focus-visible{outline:2px solid var(--sel);outline-offset:-2px}
+.steps .run{margin-left:auto;color:var(--ink)}
+.note{font-size:13px;color:var(--dim);margin:12px 0 0}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);margin:-12px 0 28px}
+
+/* projects */
+.proj{border-top:1px solid var(--grid)}
+.proj article{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,14em);gap:12px 40px;padding:28px 0;border-bottom:1px solid var(--grid)}
+.proj .org{font-size:15px;color:var(--mute)}
+.proj .org b{display:block;color:var(--ink);font-weight:600}
+.proj .cat{display:block;margin-top:8px;font-size:14px}
+.proj p{margin:8px 0 0;color:var(--mute);max-width:64ch}
+.proj ul{margin:10px 0 0;padding-left:1.1em;color:var(--mute)}
+.proj li{margin:3px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.tags span{font-size:13px;border:1px solid var(--grid);padding:3px 9px;background:var(--cell);color:var(--ink)}
+@media(max-width:900px){.proj article{grid-template-columns:minmax(0,1fr)}}
+
+/* gantt */
+.ax,.gr summary{display:grid;grid-template-columns:minmax(0,21em) minmax(0,1fr);gap:20px}
+.ax .yrs{position:relative;height:24px;font-size:13px;color:var(--dim)}
+.ax .yrs span{position:absolute;transform:translateX(-50%)}
+.ax .yrs span:first-child{transform:none}
+.gr{border-top:1px solid var(--grid)}
+.gr summary{list-style:none;cursor:pointer}
+.gr summary::-webkit-details-marker{display:none}
+.gr summary:hover .lab b{text-decoration:underline;text-underline-offset:3px}
+.lab{padding:14px 0}
+.lab b{display:block;font-weight:600;line-height:1.35}
+.lab>span{display:block;font-size:14px;color:var(--mute)}
+.lab .d{font-size:13px;color:var(--dim);white-space:nowrap}
+.tog{font-size:13px;color:var(--sel)}
+.gr[open] .tog{color:var(--ink)}
+.trk{position:relative;align-self:center;height:16px;background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px calc(100%/9))}
+.trk i{position:absolute;top:0;bottom:0;min-width:5px}
+.more{padding:0 0 18px;color:var(--mute);max-width:70ch}
+.more ul{margin:0;padding-left:1.1em}
+.more li{margin:4px 0}
+@media(max-width:700px){.ax,.gr summary{grid-template-columns:minmax(0,1fr);gap:0}.ax .lab{display:none}.trk{margin-bottom:14px}}
+
+/* dashboards */
+.dv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,20em);gap:24px;align-items:start}
+.stage{border:1px solid var(--grid);background:#fff;overflow:hidden;border-radius:4px}
+.stage img,.stage iframe{display:block;width:100%;height:auto;border:0}
+.stage .none{aspect-ratio:4/3;display:grid;place-items:center;color:#555;background:#f3f3f3;padding:24px;text-align:center}
+.sbar{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:16px}
+.sbar h3{font-size:clamp(19px,2vw,24px)}
+.sbar small{color:var(--dim);font-size:14px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.dl{display:grid;gap:4px;max-height:min(80vh,760px);overflow:auto;padding:2px}
+.dl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:8px;border:1px solid transparent;min-height:44px;font-size:15px;line-height:1.3;color:var(--mute)}
+.dl button:hover{color:var(--ink);background:var(--cell)}
+.dl button[aria-pressed=true]{color:var(--ink);background:var(--cell);border:2px solid var(--sel);padding:7px}
+.dl button:focus-visible{outline:2px solid var(--sel);outline-offset:1px}
+.dl b{font-weight:550}
+.dl .th{width:72px;aspect-ratio:4/3;background:#e9eaec center/cover no-repeat;border:1px solid var(--grid)}
+.dl small{display:block;color:var(--dim);font-size:13px}
+@media(max-width:900px){.dv{grid-template-columns:minmax(0,1fr)}.dl{max-height:none;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}}
+
+/* pivot */
+.pv{overflow-x:auto}
+table.pivot{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.pivot th,.pivot td{border:1px solid var(--grid);padding:9px 10px;text-align:left}
+.pivot thead th{background:var(--hd);font-weight:550;font-size:13px;color:var(--mute);vertical-align:bottom;line-height:1.3}
+.pivot thead th small{display:block;color:var(--dim);font-weight:400}
+.pivot tbody th{font-weight:550;background:var(--cell);white-space:nowrap;position:sticky;left:0;z-index:1}
+.pivot thead th:first-child{position:sticky;left:0;z-index:1}
+.pivot td{font-size:13px;color:#10141b;font-weight:550;line-height:1.25}
+.pivot td.x{background:var(--k)}
+.pivot td.o{background:transparent}
+.pivot td.t{text-align:right;color:var(--mute);font-weight:400;background:var(--hd);font-size:14px}
+.also{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 40px;margin-top:28px;color:var(--mute)}
+.also b{color:var(--ink);font-weight:550;display:block}
+
+/* education */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px 64px}
+.ed{padding:16px 0;border-bottom:1px solid var(--grid)}
+.ed .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ed .top>span{color:var(--dim);font-size:14px;white-space:nowrap}
+.ed p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.gpa{color:var(--ink);font-weight:600}
+
+/* contact */
+.contact h2{font-size:clamp(32px,5.4vw,68px);font-variation-settings:"wdth" 118}
+.mail{display:inline-block;font-size:clamp(20px,3.2vw,40px);font-weight:600;text-decoration:none;margin:22px 0 28px;overflow-wrap:anywhere;outline:2px solid var(--sel);outline-offset:6px;position:relative}
+.mail::after{content:"";position:absolute;right:-11px;bottom:-11px;width:9px;height:9px;background:var(--sel);border:2px solid var(--bg)}
+.row2{display:flex;gap:10px;flex-wrap:wrap}
+footer{border-top:1px solid var(--grid);background:var(--hd);color:var(--dim);font-size:14px;padding:16px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <div class="tabs" id="tabs">
+      <a href="#top" class="on"><span data-l="en">Summary</span><span data-l="id">Ringkasan</span></a>
+      <a href="#work"><span data-l="en">Work</span><span data-l="id">Proyek</span></a>
+      <a href="#experience"><span data-l="en">Experience</span><span data-l="id">Pengalaman</span></a>
+      <a href="#dashboards">Dashboards</a>
+      <a href="#skills"><span data-l="en">Skills</span><span data-l="id">Keahlian</span></a>
+      <a href="#education"><span data-l="en">Education</span><span data-l="id">Pendidikan</span></a>
+      <a href="#contact"><span data-l="en">Contact</span><span data-l="id">Kontak</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>
+      <button type="button" data-set="id" aria-pressed="false">ID</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="fx" aria-hidden="true"><span class="nm">A1</span><i>fx</i><code>Rahmat Dipo Setyadin</code></div>
+    <div class="sheet">
+      <div class="cols" aria-hidden="true"><span></span><div class="letters"><span class="hl">A</span><span class="hl">B</span><span class="hl">C</span><span class="hl">D</span><span class="hl">E</span><span class="hl">F</span><span class="hl">G</span><span class="hl">H</span><span class="hl">I</span><span class="hl">J</span><span class="hl">K</span><span class="hl">L</span></div></div>
+      <div class="r"><span class="rn hl" aria-hidden="true">1</span>
+        <div class="c selbox"><div class="name">
+          <img src="assets/photo.jpg" alt="Portrait of Rahmat Dipo Setyadin" width="132" height="132">
+          <h1><span>Rahmat Dipo</span><span>Setyadin</span></h1>
+        </div></div></div>
+      <div class="r"><span class="rn" aria-hidden="true">2</span>
+        <div class="c"><p class="role"><b>Data Analyst | Report Automation</b>, <span data-l="en">South Jakarta, Indonesia</span><span data-l="id">Jakarta Selatan, Indonesia</span></p></div></div>
+      <div class="r"><span class="rn" aria-hidden="true">3</span>
+        <div class="c plain"><div class="intro">
+          <p data-l="en">I turn manual, spreadsheet-heavy reporting into dashboards and macros that run on their own. About three years in <b>finance, accounting and business reporting</b> with Power BI, DAX, SQL, VBA and Tableau, plus a Master's in Computer Science.</p>
+          <p data-l="id">Saya mengubah laporan manual yang serba spreadsheet menjadi dashboard dan macro yang berjalan sendiri. Sekitar tiga tahun di <b>pelaporan keuangan, akuntansi dan bisnis</b> dengan Power BI, DAX, SQL, VBA dan Tableau, serta lulusan S2 Ilmu Komputer.</p>
+          <div class="cta">
+            <a class="btn main" href="#contact"><span data-l="en">Contact me</span><span data-l="id">Hubungi saya</span></a>
+            <a class="btn" href="#dashboards"><span data-l="en">See dashboards</span><span data-l="id">Lihat dashboard</span></a>
+          </div>
+        </div></div></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <h2 id="demo-h"><span data-l="en">What report automation looks like</span><span data-l="id">Seperti apa otomasi laporan itu</span></h2>
+    <p class="lead"><span data-l="en">A raw export goes in, a clean report comes out. The formula bar shows the kind of code that does each step: SQL, VBA, Excel and DAX.</span><span data-l="id">Data mentah masuk, laporan bersih keluar. Formula bar menunjukkan jenis kode yang mengerjakan setiap langkah: SQL, VBA, Excel dan DAX.</span></p>
+    <div class="wb" id="wb">
+      <div class="fx"><span class="nm" id="wnm">A1</span><i>fx</i><code id="wfx"></code></div>
+      <div class="wbody">
+        <div><table class="raw" id="raw">
+          <thead><tr><th></th><th>A <span data-l="en">Branch</span><span data-l="id">Cabang</span></th><th>B <span data-l="en">Date</span><span data-l="id">Tanggal</span></th><th>C <span data-l="en">Amount (Rp)</span><span data-l="id">Nominal (Rp)</span></th></tr></thead>
+          <tbody></tbody></table></div>
+        <div class="out"><h3><span data-l="en">Expenses by branch, January</span><span data-l="id">Biaya per cabang, Januari</span></h3><div id="bars"></div></div>
+      </div>
+      <div class="steps" role="group" aria-label="Steps">
+        <button type="button" data-s="0"><span data-l="en">1 Pull</span><span data-l="id">1 Tarik data</span></button>
+        <button type="button" data-s="1"><span data-l="en">2 Clean</span><span data-l="id">2 Bersihkan</span></button>
+        <button type="button" data-s="2"><span data-l="en">3 Standardize</span><span data-l="id">3 Standarkan</span></button>
+        <button type="button" data-s="3"><span data-l="en">4 Report</span><span data-l="id">4 Laporan</span></button>
+        <button type="button" class="run" id="run"><span data-l="en">Run all again</span><span data-l="id">Jalankan ulang</span></button>
+      </div>
+    </div>
+    <p class="note"><span data-l="en">Sample data for illustration. The steps mirror the VBA and Power BI pipelines I build at work.</span><span data-l="id">Data contoh untuk ilustrasi. Langkahnya sama dengan pipeline VBA dan Power BI yang saya buat di kantor.</span></p>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2><span data-l="en">Selected work</span><span data-l="id">Proyek pilihan</span></h2>
+    <p class="lead"><span data-l="en">Client data stays private, so these describe the problem and the approach rather than the numbers.</span><span data-l="id">Data klien bersifat rahasia, jadi yang dijelaskan adalah masalah dan pendekatannya, bukan angkanya.</span></p>
+    <div class="legend" id="lg1"></div>
+    <div class="proj" id="proj"></div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2><span data-l="en">Experience</span><span data-l="id">Pengalaman</span></h2>
+    <p class="lead"><span data-l="en">Every role on one scale, 2018 to today, coloured by the kind of work. Open a row for details.</span><span data-l="id">Semua peran pada satu skala, 2018 sampai sekarang, diwarnai menurut jenis pekerjaan. Buka baris untuk detail.</span></p>
+    <div class="legend" id="lg2"></div>
+    <div id="gantt"></div>
+  </div>
+</section>
+
+<section class="band" id="dashboards">
+  <div class="wrap">
+    <h2>Dashboards</h2>
+    <p class="lead"><span data-l="en">Dashboards I published on Tableau Public. Pick one from the list, then make it interactive to filter and explore it right here.</span><span data-l="id">Dashboard yang saya publikasikan di Tableau Public. Pilih dari daftar, lalu jadikan interaktif untuk memfilter dan menjelajahinya langsung di sini.</span></p>
+    <div id="dash"></div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2><span data-l="en">Skills, and where I used them</span><span data-l="id">Keahlian, dan di mana saya memakainya</span></h2>
+    <p class="lead"><span data-l="en">A pivot of tools against roles. A filled cell means the tool was part of that job.</span><span data-l="id">Pivot tools terhadap peran. Sel berwarna berarti tools itu dipakai di pekerjaan tersebut.</span></p>
+    <div class="pv"><table class="pivot" id="pivot"></table></div>
+    <div class="also">
+      <div><b><span data-l="en">Also</span><span data-l="id">Juga</span></b>AI prompting, Microsoft Office Specialist (PowerPoint 2013)</div>
+      <div><b><span data-l="en">Languages</span><span data-l="id">Bahasa</span></b><span data-l="en">Indonesian, English</span><span data-l="id">Indonesia, Inggris</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="education">
+  <div class="wrap two">
+    <div>
+      <h2><span data-l="en">Education</span><span data-l="id">Pendidikan</span></h2>
+      <div class="ed"><div class="top"><b><span data-l="en">Master's, Computer Science</span><span data-l="id">S2 Ilmu Komputer</span></b><span>09/2023 – 01/2025</span></div>
+        <p>Budi Luhur University, GPA <span class="gpa">3.91</span>/4.0</p>
+        <p><span data-l="en">Thesis: Detection of Fake News Using Machine Learning</span><span data-l="id">Tesis: Deteksi Berita Palsu dengan Machine Learning</span></p></div>
+      <div class="ed"><div class="top"><b><span data-l="en">Bachelor's, Informatics Engineering</span><span data-l="id">S1 Teknik Informatika</span></b><span>09/2018 – 08/2022</span></div>
+        <p>Institut Teknologi PLN, GPA <span class="gpa">3.83</span>/4.0</p>
+        <p><span data-l="en">Final project: Chatbot for token purchasing</span><span data-l="id">Tugas akhir: Chatbot untuk pembelian token</span></p></div>
+    </div>
+    <div>
+      <h2><span data-l="en">Certificates</span><span data-l="id">Sertifikat</span></h2>
+      <div id="cert"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2><span data-l="en">Hiring for data or reporting work? Let's talk.</span><span data-l="id">Butuh analis data atau otomasi laporan? Mari ngobrol.</span></h2>
+    <a class="mail" href="mailto:rahmatdipo62@gmail.com">rahmatdipo62@gmail.com</a>
+    <div class="row2">
+      <a class="btn main" href="mailto:rahmatdipo62@gmail.com"><span data-l="en">Send an email</span><span data-l="id">Kirim email</span></a>
+      <button class="btn" type="button" id="copy"><span data-l="en">Copy email</span><span data-l="id">Salin email</span></button>
+      <a class="btn" id="li" href="https://www.linkedin.com/in/rahmatdipo" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" id="tp" href="https://public.tableau.com/app/profile/rahmat.dipo.setyadin2576/vizzes" target="_blank" rel="noopener">Tableau Public</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">© <span id="yr">2026</span> Rahmat Dipo Setyadin</div></footer>
+
+<script>
+{
+/* ===== Edit here ===== */
+const LINKEDIN = "https://www.linkedin.com/in/rahmatdipo";
+const TABLEAU = "https://public.tableau.com/app/profile/rahmat.dipo.setyadin2576/vizzes";
+// Dashboard Tableau Public. wb/sheet diambil dari link: public.tableau.com/views/<wb>/<sheet>
+// Gambar pratinjau: assets/tableau/<wb>.webp (pakai noimg:1 jika tidak ada).
+const DASHBOARDS = [
+  {t:"Global Life Expectancy, 2000–2015", wb:"LifeExpectancyDashboard_17928113498960", sheet:"Overview", w:1199, h:926, topic:["Public health, WHO data","Kesehatan publik, data WHO"]},
+  {t:"HR Attrition Dashboard", wb:"HRAttritionDashboard_17926002985830", sheet:"Overview", w:1199, h:926, topic:["People analytics","Analitik SDM"]},
+  {t:"Product Performance Dashboard", wb:"ProductPerformanceDashboard_17782223908970", sheet:"ProductPerformanceDashboard", w:799, h:626, topic:["Sales","Penjualan"]},
+  {t:"Customer Value & Retention Dashboard", wb:"CustomerValueRetentionDashboard_17781297340860", sheet:"CustomerValueRetentionDashboard", w:799, h:626, topic:["Customers","Pelanggan"]},
+  {t:"Pricing Strategy Dashboard", wb:"PricingStrategyDashboard_17780507447360", sheet:"PricingStrategyDashboard", w:799, h:626, topic:["Pricing","Harga"]},
+  {t:"Hotel Performance Dashboard", wb:"HOTELPERFORMANCEDASHBOARD", sheet:"Dashboard1", w:799, h:626, topic:["Hotel bookings","Pemesanan hotel"]},
+  {t:"Revenue Optimization Dashboard", wb:"RevenueOptimizationDashboard", sheet:"RevenueOptimizationDashboard", w:799, h:626, topic:["Hotel bookings","Pemesanan hotel"]},
+  {t:"Guest Behavior Dashboard", wb:"GUESTBEHAVIORDASHBOARD", sheet:"GuestBehaviorDashboard", w:799, h:626, topic:["Hotel bookings","Pemesanan hotel"]},
+  {t:"Cancellation Deep Dive Dashboard", wb:"CancellationDeepDiveDashboard", sheet:"CancellationDeepDiveDashboard", w:799, h:626, topic:["Hotel bookings","Pemesanan hotel"]},
+  {t:"Seasonality & Demand Insights Dashboard", wb:"SeasonalityDemandInsightsDashboard", sheet:"SeasonalityDemandInsightsDashboard_1", w:800, h:626, topic:["Hotel bookings","Pemesanan hotel"], noimg:1}
+];
+/* ===================== */
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const L = (en, id) => `<span data-l="en">${en}</span><span data-l="id">${id}</span>`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = s => document.querySelector(s);
+
+/* language */
+const root = document.documentElement;
+const setLang = l => {
+  root.dataset.lang = l; root.lang = l;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.set === l));
+  try { localStorage.setItem("lang", l); } catch (e) {}
+};
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.set)));
+let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+setLang(saved || ((navigator.language || "").toLowerCase().startsWith("id") ? "id" : "en"));
+
+/* categories: colour always means one of these */
+const CAT = {
+  bi: {c:"var(--bi)", n:L("Reporting & BI","Pelaporan & BI")},
+  au: {c:"var(--au)", n:L("Report automation","Otomasi laporan")},
+  ds: {c:"var(--ds)", n:L("Data & research","Data & riset")},
+  te: {c:"var(--te)", n:L("Teaching","Mengajar")},
+  ot: {c:"var(--ot)", n:L("Other","Lainnya")}
+};
+const legend = keys => keys.map(k => `<span><span class="key" style="background:${CAT[k].c}"></span>${CAT[k].n}</span>`).join("");
+$("#lg1").innerHTML = legend(["bi","au","ds"]);
+$("#lg2").innerHTML = legend(["bi","au","ds","te","ot"]);
+
+/* projects */
+const PROJ = [
+  {k:"bi", org:"Elnusa Petrofin", via:L("via PT Santai Berkualitas Syberindo","melalui PT Santai Berkualitas Syberindo"), yr:"2026",
+   t:L("Finance dashboards in Power BI","Dashboard keuangan di Power BI"),
+   d:L("The Finance Division needed its KPIs in one place instead of scattered reports. I run the full cycle, from first interview to user guide.","Divisi Keuangan butuh KPI di satu tempat, bukan tersebar di banyak laporan. Saya mengerjakan siklus penuh, dari wawancara awal sampai panduan pengguna."),
+   b:[L("Gathered reporting needs with finance users","Mengumpulkan kebutuhan laporan dari user keuangan"),L("Pulled and shaped data with SQL in DBeaver","Menarik dan menyiapkan data dengan SQL di DBeaver"),L("Built the data model and DAX measures for financial KPIs","Membangun data model dan measure DAX untuk KPI keuangan"),L("Designed layouts with slicers and drill-through, then wrote user guides","Mendesain layout dengan slicer dan drill-through, lalu menulis panduan pengguna")],
+   tags:["Power BI","DAX","SQL","DBeaver"]},
+  {k:"au", org:"Bank Sinarmas", via:L("Accounting Division","Divisi Akuntansi"), yr:"2023–2025",
+   t:L("Accounting report automation","Otomasi laporan akuntansi"),
+   d:L("Recurring accounting reports were assembled by hand. I wrote VBA macros that take the raw pull all the way to the finished report users asked for.","Laporan akuntansi rutin disusun manual. Saya menulis macro VBA yang memproses data mentah sampai menjadi laporan akhir yang diminta user."),
+   b:[L("Macros that pull, clean, standardize and select data","Macro untuk menarik, membersihkan, menstandarkan dan memilih data"),L("Moved manual reports to Tableau and Looker Studio dashboards","Memindahkan laporan manual ke dashboard Tableau dan Looker Studio"),L("Ad-hoc requests in SQL Server and data quality checks across reports","Permintaan ad-hoc dengan SQL Server dan pengecekan kualitas data antar laporan")],
+   tags:["Excel VBA","SQL Server","Tableau","Looker Studio"]},
+  {k:"bi", org:"Pertamina", via:L("via PT Mitra Transformasi Digital","melalui PT Mitra Transformasi Digital"), yr:"2022–2023",
+   t:L("Report digitalization in Power BI","Digitalisasi laporan ke Power BI"),
+   d:L("Worked with the Data Analytics team to move existing reports into Power BI.","Bekerja dengan tim Data Analytics untuk memindahkan laporan yang ada ke Power BI."),
+   b:[L("Selected and prepared the source data","Memilih dan menyiapkan data sumber"),L("Built the dashboards and the presentation of results","Membangun dashboard dan materi presentasi hasilnya")],
+   tags:["Power BI","Data preparation"]},
+  {k:"ds", org:"Budi Luhur University", via:L("Master's thesis","Tesis S2"), yr:"2025",
+   t:L("Fake news detection with machine learning","Deteksi berita palsu dengan machine learning"),
+   d:L("Text classification research on news articles, from data collection and cleaning to model comparison. I later taught the same workflow, applied to sentiment analysis, in an NLP workshop at Institut Teknologi PLN.","Riset klasifikasi teks pada artikel berita, dari pengumpulan dan pembersihan data sampai perbandingan model. Alur yang sama, untuk analisis sentimen, saya ajarkan di workshop NLP di Institut Teknologi PLN."),
+   b:[], tags:["Machine learning","NLP","Text classification"]}
+];
+$("#proj").innerHTML = PROJ.map(p => `<article>
+  <div class="org"><b>${p.org}</b>${p.via}<br>${p.yr}<span class="cat"><span class="key" style="background:${CAT[p.k].c}"></span>${CAT[p.k].n}</span></div>
+  <div><h3>${p.t}</h3><p>${p.d}</p>${p.b.length ? `<ul>${p.b.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}</div>
+  <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div></article>`).join("");
+
+/* gantt: months since Jan 2018 */
+const now = new Date(), NOW = (now.getFullYear() - 2018) * 12 + now.getMonth() + 1;
+const END = Math.max(NOW, 108), m = (y, mo) => (y - 2018) * 12 + mo - 1;
+const ROLES = [
+  {k:"bi", t:"Data Analyst", o:"PT Santai Berkualitas Syberindo", c:L("Client: Elnusa Petrofin, Finance","Klien: Elnusa Petrofin, Keuangan"), s:m(2026,5), e:NOW, d:L("05/2026 – present","05/2026 – sekarang"),
+   b:[L("Gather requirements and reporting needs from Finance users","Mengumpulkan kebutuhan laporan dari user Keuangan"),L("Pull finance data with SQL in DBeaver and select tables and columns per report","Menarik data keuangan dengan SQL di DBeaver dan memilih tabel serta kolom per laporan"),L("Build Power BI data models with DAX measures and calculated columns","Membangun data model Power BI dengan measure dan calculated column DAX"),L("Present dashboards, revise from feedback and write user guides","Mempresentasikan dashboard, merevisi dari masukan dan menulis panduan pengguna")]},
+  {k:"au", t:"Data Quality & Business Policy Junior Analyst", o:"PT Bank Sinarmas", c:L("Accounting Division","Divisi Akuntansi"), s:m(2023,5), e:m(2025,8), d:"05/2023 – 07/2025",
+   b:[L("Automated accounting reports with Excel VBA, from data pull to final report","Mengotomasi laporan akuntansi dengan Excel VBA, dari tarik data sampai laporan akhir"),L("Prepared ad-hoc data requests in Microsoft SQL Server","Menyiapkan permintaan data ad-hoc di Microsoft SQL Server"),L("Turned manual reports into Tableau and Looker Studio dashboards","Mengubah laporan manual menjadi dashboard Tableau dan Looker Studio"),L("Checked data quality and consistency across reports","Mengecek kualitas dan konsistensi data antar laporan")]},
+  {k:"te", t:L("Speaker, NLP Workshop","Pembicara, Workshop NLP"), o:"Institut Teknologi PLN", c:L("Intelligent Computing Laboratory","Laboratorium Intelligent Computing"), s:m(2023,5), e:m(2023,6), d:"05/2023",
+   b:[L("Presented sentiment analysis: scraping, cleaning, metric and model selection, visualization","Membawakan materi analisis sentimen: scraping, cleaning, pemilihan metrik dan model, visualisasi"),L("Guided participants through a hands-on session","Membimbing peserta dalam sesi praktik")]},
+  {k:"bi", t:"Data Scientist", o:"PT Mitra Transformasi Digital", c:L("Client: Pertamina, Data Analytics","Klien: Pertamina, Data Analytics"), s:m(2022,11), e:m(2023,2), d:"11/2022 – 01/2023",
+   b:[L("Digitalized Pertamina reports into Power BI with the Data Analytics team","Mendigitalisasi laporan Pertamina ke Power BI bersama tim Data Analytics"),L("Prepared data and presentation material for dashboard results","Menyiapkan data dan materi presentasi hasil dashboard")]},
+  {k:"ds", t:L("Digital Service & Research Intern","Magang Digital Service & Research"), o:"PT Indonesia Comnets Plus", c:"", s:m(2021,5), e:m(2021,9), d:"05/2021 – 08/2021",
+   b:[L("Optimized FTTH equipment placement and network planning with ArcGIS","Mengoptimalkan penempatan perangkat FTTH dan perencanaan jaringan dengan ArcGIS"),L("Supported data recapitulation in SQL Server","Membantu rekapitulasi data di SQL Server")]},
+  {k:"te", t:L("Lab Assistant, Intelligent Computing & Software Engineering","Asisten Lab Intelligent Computing & Software Engineering"), o:"Institut Teknologi PLN", c:"", s:m(2019,9), e:m(2022,2), d:"09/2019 – 01/2022",
+   b:[L("Assisted practical classes: Web Design, Statistics, Machine Learning, Visual Basic","Membantu praktikum Web Design, Statistika, Machine Learning, Visual Basic"),L("Fixed student PCs and maintained the computer lab","Memperbaiki PC mahasiswa dan merawat laboratorium komputer")]},
+  {k:"ot", t:L("Volunteer","Relawan"), o:"Asian Para Games 2018 (INAPGOC)", c:"", s:m(2018,10), e:m(2018,11), d:"10/2018",
+   b:[L("Guided local and foreign spectators and answered event questions","Memandu penonton lokal dan mancanegara serta menjawab pertanyaan acara"),L("Helped distribute food to event staff","Membantu distribusi makanan untuk staf acara")]}
+];
+const pct = v => (v / END * 100).toFixed(2);
+const yrs = []; for (let y = 2018; y <= 2018 + Math.floor(END / 12); y++) yrs.push(`<span style="left:${pct((y - 2018) * 12)}%">${y % 2 === 0 ? y : ""}</span>`);
+$("#gantt").innerHTML = `<div class="ax"><div class="lab"></div><div class="yrs">${yrs.join("")}</div></div>` +
+  ROLES.map(r => `<details class="gr"><summary>
+    <div class="lab"><b>${r.t}</b><span>${r.o}${r.c ? ", " : ""}${r.c}</span><span class="d">${r.d}</span><span class="tog">${L("Details","Detail")}</span></div>
+    <div class="trk" aria-hidden="true"><i style="left:${pct(r.s)}%;width:${pct(r.e - r.s)}%;background:${CAT[r.k].c}"></i></div>
+  </summary><div class="more"><ul>${r.b.map(x => `<li>${x}</li>`).join("")}</ul></div></details>`).join("");
+
+/* dashboards */
+const dash = $("#dash");
+const vurl = d => `https://public.tableau.com/views/${d.wb}/${d.sheet}`;
+const img = d => d.noimg ? "" : `assets/tableau/${d.wb}.webp`;
+let cur = 0, live = false;
+dash.innerHTML = `<div class="dv"><div>
+    <div class="stage"></div>
+    <div class="sbar"><div><h3></h3><small id="dtop"></small></div>
+      <div class="acts"><button class="btn main" type="button" id="live">${L("Make interactive","Jadikan interaktif")}</button>
+      <a class="btn" id="open" target="_blank" rel="noopener">${L("Open on Tableau Public","Buka di Tableau Public")}</a></div></div>
+  </div>
+  <div class="dl" role="group" aria-label="Dashboards">${DASHBOARDS.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="false">
+    <span class="th" style="${img(d) ? `background-image:url('${img(d)}')` : ""}"></span><span><b>${esc(d.t)}</b><small>${L(esc(d.topic[0]), esc(d.topic[1]))}</small></span></button>`).join("")}
+    <a class="btn" href="${TABLEAU}" target="_blank" rel="noopener" style="margin-top:8px;justify-self:start">${L("Full Tableau Public profile","Profil Tableau Public lengkap")}</a></div></div>`;
+const show = i => {
+  cur = i; const d = DASHBOARDS[i];
+  dash.querySelectorAll(".dl button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+  dash.querySelector(".stage").innerHTML = live
+    ? `<iframe title="${esc(d.t)}" style="aspect-ratio:${d.w}/${d.h + 27}" src="${vurl(d)}?:embed=y&:showVizHome=no&:display_count=n"></iframe>`
+    : img(d) ? `<img src="${img(d)}" alt="${esc(d.t)}, static preview" width="${d.w}" height="${d.h}">`
+             : `<div class="none">${L("No preview image for this one. Make it interactive to load it.","Belum ada gambar pratinjau. Jadikan interaktif untuk memuatnya.")}</div>`;
+  dash.querySelector(".sbar h3").textContent = d.t;
+  $("#dtop").innerHTML = L(esc(d.topic[0]), esc(d.topic[1]));
+  $("#open").href = vurl(d);
+  $("#live").hidden = live;
+};
+dash.querySelectorAll(".dl button").forEach(b => b.addEventListener("click", () => {
+  show(+b.dataset.i);
+  const st = dash.querySelector(".stage");
+  if (st.getBoundingClientRect().top < 60) st.scrollIntoView({block: "start", behavior: reduce ? "auto" : "smooth"});
+}));
+$("#live").addEventListener("click", () => { live = true; show(cur); });
+show(0);
+
+/* skills pivot: where each tool was actually used */
+const COLS = [
+  [L("Syberindo","Syberindo"), "2026"], [L("Bank Sinarmas","Bank Sinarmas"), "2023–25"], [L("Mitra Transformasi","Mitra Transformasi"), "2022–23"],
+  [L("Comnets Plus","Comnets Plus"), "2021"], [L("Tableau Public & study","Tableau Public & studi"), L("own work","karya sendiri")]
+];
+const PIV = [
+  ["Power BI", "bi", ["Data model", "", "Dashboards", "", ""]],
+  ["DAX", "bi", ["KPI measures", "", "", "", ""]],
+  ["Tableau", "bi", ["", "Dashboards", "", "", L("10 public","10 publik")]],
+  ["Looker Studio", "bi", ["", "Dashboards", "", "", ""]],
+  ["Excel & VBA Macro", "au", ["", L("Report automation","Otomasi laporan"), "", "", ""]],
+  ["SQL", "ds", ["DBeaver", "SQL Server", "", "SQL Server", ""]],
+  ["Python", "ds", ["", "", "", "", L("Bootcamps, NLP","Bootcamp, NLP")]],
+  ["ArcGIS", "ds", ["", "", "", L("Network planning","Perencanaan jaringan"), ""]],
+  ["PowerPoint", "te", ["", "", L("Result decks","Materi presentasi"), "", ""]]
+];
+$("#pivot").innerHTML = `<thead><tr><th>${L("Tool","Tools")}</th>${COLS.map(([n, y]) => `<th>${n}<small>${y}</small></th>`).join("")}<th style="text-align:right">${L("Roles","Peran")}</th></tr></thead>
+<tbody>${PIV.map(([n, k, cells]) => `<tr><th><span class="key" style="background:${CAT[k].c}"></span>${n}</th>${cells.map(v => v ? `<td class="x" style="--k:${CAT[k].c}">${v}</td>` : `<td class="o"></td>`).join("")}<td class="t">${cells.filter(Boolean).length}</td></tr>`).join("")}</tbody>`;
+
+/* certificates */
+const CERT = [["Korea-ASEAN Digital Academy","11/2025"],["Microsoft Certified: Azure AI Fundamentals","07/2022"],["Python Data Science: Machine Learning & Public Opinion Analysis Bootcamp","01/2022"],["Python: Data Science Bootcamp","04/2021"],["Microsoft Office Specialist: PowerPoint 2013","02/2019"]];
+$("#cert").innerHTML = CERT.map(([n, d]) => `<div class="ed"><div class="top"><b>${n}</b><span>${d}</span></div></div>`).join("");
+
+/* contact */
+$("#li").href = LINKEDIN; $("#tp").href = TABLEAU;
+$("#yr").textContent = now.getFullYear();
+const cp = $("#copy");
+cp.addEventListener("click", async () => {
+  const keep = cp.innerHTML;
+  try { await navigator.clipboard.writeText("rahmatdipo62@gmail.com"); cp.innerHTML = L("Email copied","Email disalin"); }
+  catch (e) { cp.innerHTML = L("Select the address above","Pilih alamat di atas"); }
+  setTimeout(() => cp.innerHTML = keep, 2200);
+});
+
+/* active sheet tab follows scroll */
+const tabs = [...document.querySelectorAll("#tabs a")];
+const secs = tabs.map(a => document.querySelector(a.getAttribute("href")));
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const i = secs.indexOf(e.target);
+  tabs.forEach((a, k) => a.classList.toggle("on", k === i));
+  tabs[i].scrollIntoView({block: "nearest", inline: "nearest"});
+}), {rootMargin: "-45% 0px -50% 0px"});
+secs.forEach(s => s && spy.observe(s));
+
+/* workbook demo */
+const RAW = [
+  {b:" jakarta", d:"03/01/26", a:"1.250.000", B:"Jakarta", D:"03 Jan 2026", A:1250000},
+  {b:"Bandung", d:"2026-01-05", a:"980000", B:"Bandung", D:"05 Jan 2026", A:980000},
+  {b:"JAKARTA", d:"5 Jan 2026", a:"1,100,000", B:"Jakarta", D:"05 Jan 2026", A:1100000},
+  {b:"", d:"", a:"", bad:1},
+  {b:"Surabaya", d:"07-01-2026", a:"Rp 760.000", B:"Surabaya", D:"07 Jan 2026", A:760000},
+  {b:"Bandung", d:"2026-01-05", a:"980000", bad:1},
+  {b:"surabaya ", d:"09/01/26", a:"640000", B:"Surabaya", D:"09 Jan 2026", A:640000}
+];
+const FX = [
+  ["A1", "SELECT branch, txn_date, amount FROM expenses WHERE period = '2026-01'"],
+  ["A1:C8", "ws.Range(\"A1:C8\").RemoveDuplicates Columns:=Array(1, 2, 3), Header:=xlYes"],
+  ["A2", "=PROPER(TRIM(A2))"],
+  ["F2", "Total Expenses = SUM ( Expenses[Amount] )"]
+];
+const fmt = n => n.toLocaleString("en-US");
+const tb = $("#raw tbody"), bars = $("#bars"), sbtn = [...document.querySelectorAll(".steps [data-s]")];
+let timers = [], at = -1;
+const stage = n => {
+  if (n < at || at < 0) { draw0(); at = 0; }
+  for (let k = at + 1; k <= n; k++) apply(k);
+  at = n;
+  sbtn.forEach((b, i) => b.classList.toggle("on", i === n));
+  $("#wnm").textContent = FX[n][0]; $("#wfx").textContent = FX[n][1];
+};
+const draw0 = () => {
+  tb.innerHTML = RAW.map((r, i) => `<tr><td class="n">${i + 2}</td><td class="messy">${r.b ? esc(r.b) : "&nbsp;"}</td><td class="messy">${esc(r.d)}</td><td class="messy">${esc(r.a)}</td></tr>`).join("");
+  bars.innerHTML = `<p class="wait">${L("Waiting for clean data","Menunggu data bersih")}</p>`;
+};
+const apply = n => {
+  if (n === 1) RAW.forEach((r, i) => r.bad && tb.rows[i].classList.add("bad"));
+  if (n === 2) RAW.forEach((r, i) => {
+    const tr = tb.rows[i];
+    if (r.bad) { tr.classList.add("gone"); return; }
+    [r.B, r.D, fmt(r.A)].forEach((v, j) => { tr.cells[j + 1].textContent = v; tr.cells[j + 1].className = "fix"; });
+  });
+  if (n === 3) {
+    const sum = {}; RAW.filter(r => !r.bad).forEach(r => sum[r.B] = (sum[r.B] || 0) + r.A);
+    const rows = Object.entries(sum).sort((a, b) => b[1] - a[1]), max = rows[0][1], tot = rows.reduce((s, r) => s + r[1], 0);
+    bars.innerHTML = `<div class="bars">${rows.map(([k, v]) => `<div class="bar"><span>${k}</span><span class="t"><i data-w="${(v / max * 100).toFixed(1)}"></i></span><span class="v">Rp ${fmt(v)}</span></div>`).join("")}</div>
+      <div class="total"><span>${L("Total, 5 clean rows","Total, 5 baris bersih")}</span><b>Rp ${fmt(tot)}</b></div>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => bars.querySelectorAll("i").forEach(i => i.style.width = i.dataset.w + "%")));
+  }
+};
+const run = () => {
+  timers.forEach(clearTimeout); timers = []; at = -1;
+  if (reduce) { stage(3); return; }
+  stage(0);
+  [1, 2, 3].forEach((n, k) => timers.push(setTimeout(() => stage(n), 1500 + k * 1700)));
+};
+sbtn.forEach(b => b.addEventListener("click", () => { timers.forEach(clearTimeout); timers = []; stage(+b.dataset.s); }));
+$("#run").addEventListener("click", run);
+stage(0);
+const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { run(); io.disconnect(); } }, {threshold: .4});
+io.observe($("#wb"));
+}
+</script>
+</body>
+</html>
