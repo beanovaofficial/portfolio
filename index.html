@@ -95,6 +95,7 @@ h1{font-size:clamp(36px,5.6vw,76px);font-weight:800;letter-spacing:-.03em;line-h
 
 /* sections */
 .band{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line)}
+#demo h2{margin-bottom:28px}
 
 /* power query demo */
 .pq{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--pan)}
@@ -291,12 +292,10 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
 
 <section class="band" id="demo">
   <div class="wrap">
-    <p class="tn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h12M5 5v8" stroke="currentColor" stroke-width="1.5"/></svg><span>Query: monthly_expenses</span></p>
     <h2><span data-l="en">From raw export to report, step by step</span><span data-l="id">Dari data mentah ke laporan, langkah demi langkah</span></h2>
-    <p class="lead"><span data-l="en">The clean-up I automate with VBA and Power BI, shown as Power Query applied steps. Click any step to see the table at that point.</span><span data-l="id">Proses pembersihan yang saya otomasi dengan VBA dan Power BI, ditampilkan sebagai applied steps di Power Query. Klik langkah mana pun untuk melihat tabelnya di titik itu.</span></p>
     <div class="pq" id="pq">
       <div class="fx"><span>fx</span><code id="mcode"></code></div>
-      <div class="as"><p>Applied steps</p><ol id="steps"></ol>
+      <div class="as"><p><span data-l="en">Applied steps, click one to see the table</span><span data-l="id">Applied steps, klik untuk melihat tabelnya</span></p><ol id="steps"></ol>
         <button class="btn run" type="button" id="run"><span data-l="en">Run all steps again</span><span data-l="id">Jalankan ulang semua</span></button></div>
       <div class="pv2">
         <div><table class="raw" id="raw"><thead><tr><th><span data-l="en">Branch</span><span data-l="id">Cabang</span></th><th><span data-l="en">Date</span><span data-l="id">Tanggal</span></th><th><span data-l="en">Amount (Rp)</span><span data-l="id">Nominal (Rp)</span></th></tr></thead><tbody></tbody></table></div>
