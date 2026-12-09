@@ -276,6 +276,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
         </div>
         <div class="act">
           <a class="btn main" href="#contact"><span data-l="en">Contact me</span><span data-l="id">Hubungi saya</span></a>
+          <a class="btn" href="assets/Rahmat_Dipo_Setyadin_CV.pdf" download><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-l="en">Download CV</span><span data-l="id">Unduh CV</span> <small style="color:var(--dim);font-weight:400">PDF</small></a>
           <a class="btn" href="#demo"><span data-l="en">See how I automate a report</span><span data-l="id">Lihat cara saya mengotomasi laporan</span></a>
         </div>
       </div>
@@ -296,7 +297,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
     <div class="pq" id="pq">
       <div class="fx"><span>fx</span><code id="mcode"></code></div>
       <div class="as"><p><span data-l="en">Applied steps, click one to see the table</span><span data-l="id">Applied steps, klik untuk melihat tabelnya</span></p><ol id="steps"></ol>
-        <button class="btn run" type="button" id="run"><span data-l="en">Run all steps again</span><span data-l="id">Jalankan ulang semua</span></button></div>
+        <button class="btn run" type="button" id="run" aria-live="polite"></button></div>
       <div class="pv2">
         <div><table class="raw" id="raw"><thead><tr><th><span data-l="en">Branch</span><span data-l="id">Cabang</span></th><th><span data-l="en">Date</span><span data-l="id">Tanggal</span></th><th><span data-l="en">Amount (Rp)</span><span data-l="id">Nominal (Rp)</span></th></tr></thead><tbody></tbody></table></div>
         <div class="out"><h3><span data-l="en">Expenses by branch, January</span><span data-l="id">Biaya per cabang, Januari</span></h3><div id="bars"></div></div>
@@ -374,6 +375,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:
     <a class="mail" href="mailto:rahmatdipo62@gmail.com">rahmatdipo62@gmail.com</a>
     <div class="row2">
       <a class="btn main" href="mailto:rahmatdipo62@gmail.com"><span data-l="en">Send an email</span><span data-l="id">Kirim email</span></a>
+      <a class="btn" href="assets/Rahmat_Dipo_Setyadin_CV.pdf" download><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-l="en">Download CV</span><span data-l="id">Unduh CV</span> <small style="color:var(--dim);font-weight:400">PDF</small></a>
       <button class="btn" type="button" id="copy"><span data-l="en">Copy email</span><span data-l="id">Salin email</span></button>
       <a class="btn" id="li" href="https://www.linkedin.com/in/rahmatdipo" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" id="tp" href="https://public.tableau.com/app/profile/rahmat.dipo.setyadin2576/vizzes" target="_blank" rel="noopener">Tableau Public</a>
@@ -632,16 +634,22 @@ const stage = n => {
   sbtn.forEach((b, i) => { b.classList.toggle("on", i === n); b.classList.toggle("done", i < n); });
   $("#mcode").textContent = STEPS[n][1];
 };
-const run = () => {
-  timers.forEach(clearTimeout); timers = []; at = -1;
-  if (reduce) { stage(5); return; }
-  stage(0);
-  for (let n = 1; n <= 5; n++) timers.push(setTimeout(() => stage(n), 900 + (n - 1) * 1100));
+/* autoplay: loops while the panel is on screen; a click on a step pauses it */
+const STEP_MS = 1300, HOLD_MS = 3200;
+let playing = !reduce, visible = false;
+const runBtn = $("#run");
+const setBtn = () => runBtn.innerHTML = playing ? L("Pause","Jeda") : L("Play steps","Putar langkah");
+const stop = () => { timers.forEach(clearTimeout); timers = []; };
+const tick = () => {
+  stop();
+  if (!playing || !visible) return;
+  const next = at >= 5 ? 0 : at + 1;
+  timers.push(setTimeout(() => { stage(next); tick(); }, at >= 5 ? HOLD_MS : (next === 0 ? 0 : STEP_MS)));
 };
-sbtn.forEach(b => b.addEventListener("click", () => { timers.forEach(clearTimeout); timers = []; stage(+b.dataset.s); }));
-$("#run").addEventListener("click", run);
-stage(0);
-const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { run(); io.disconnect(); } }, {threshold: .35});
+sbtn.forEach(b => b.addEventListener("click", () => { playing = false; setBtn(); stop(); stage(+b.dataset.s); }));
+runBtn.addEventListener("click", () => { playing = !playing; setBtn(); if (playing && at >= 5) { at = -1; stage(0); } tick(); });
+stage(reduce ? 5 : 0); setBtn();
+const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; tick(); }, {threshold: .25});
 io.observe($("#pq"));
 }
 </script>
