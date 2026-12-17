@@ -162,6 +162,12 @@ h2+.lead{margin-top:-20px}
 /* contact */
 .contact{margin-top:110px;padding:84px 0 70px}
 .contact h2{color:var(--on);font-size:48px;max-width:18em}
+.terms{list-style:none;padding:0;margin:30px 0 34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(243,239,228,.22);border-bottom:1px solid rgba(243,239,228,.22)}
+.terms li{padding:16px 18px 16px 0;color:var(--on);font-size:17px;font-weight:600;line-height:1.35}
+.terms li+li{padding-left:18px;border-left:1px solid rgba(243,239,228,.22)}
+.terms b{display:block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--onm);margin-bottom:6px}
+.avail{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;color:var(--on);border:1px solid rgba(243,239,228,.3);border-radius:999px;padding:6px 14px 6px 12px;margin-bottom:18px}
+.avail i{width:8px;height:8px;border-radius:50%;background:#5fd38d;box-shadow:0 0 0 4px rgba(95,211,141,.18)}
 .mail{display:inline-block;font-size:30px;font-weight:700;letter-spacing:-.01em;margin-bottom:28px;text-decoration-thickness:1.5px;text-underline-offset:6px}
 footer{border-top:1px solid rgba(243,239,228,.15);margin-top:64px;padding-top:22px;font-size:14px;color:var(--onm)}
 
@@ -172,7 +178,7 @@ footer{border-top:1px solid rgba(243,239,228,.15);margin-top:64px;padding-top:22
 .hero{grid-template-columns:1fr;gap:28px;padding:24px 0 110px}.ph{width:150px}.ph img{box-shadow:0 0 0 6px var(--band),0 0 0 7px rgba(243,239,228,.35)}
 h1{font-size:44px}.claim{font-size:18px}.wsw{margin-top:-78px}
 .ws table{table-layout:fixed}.ws th,.ws td{padding:9px 7px;overflow-wrap:anywhere}.ws td.n{font-size:15.5px;white-space:normal;line-height:1.2}.ws{font-size:12.5px}.ws .rn{width:26px}.ws tr.h td:not(.rn){font-size:12.5px}.fx .ref{min-width:44px}.fx .f,.fx i{padding:0 8px}
-section{padding-top:80px}h2{font-size:31px}.contact h2{font-size:32px}.mail{font-size:21px}
+section{padding-top:80px}h2{font-size:31px}.contact h2{font-size:32px}.terms{grid-template-columns:1fr 1fr}.terms li,.terms li+li{padding:14px 12px 14px 0;border-left:0}.terms li:nth-child(even){padding-left:14px;border-left:1px solid rgba(243,239,228,.22)}.terms li:nth-child(n+3){border-top:1px solid rgba(243,239,228,.22)}.mail{font-size:21px}
 .tl>li{grid-template-columns:1fr;gap:6px}.tl .meta{grid-column:auto;order:-1}.tl .yr{order:-2}.tl .yr:empty{display:none}.tl .meta b{display:inline;margin-right:8px}.sk{grid-template-columns:1fr}.sk>div,.sk>div+div{padding:20px 0 4px;border-left:0}.sk .what{min-height:0}.res strong{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.fx .f::after{animation:none}body{transition:none}}
 </style>
@@ -204,6 +210,7 @@ section{padding-top:80px}h2{font-size:31px}.contact h2{font-size:32px}.mail{font
 <header class="hero">
   <div class="ph"><img src="assets/photo.jpg" alt="Portrait of Rahmat Dipo Setyadin" width="300" height="300"></div>
   <div>
+    <p class="avail"><i aria-hidden="true"></i><span data-l="en">Open to work · can start immediately</span><span data-l="id">Sedang mencari kerja · bisa mulai segera</span></p>
     <h1>Rahmat Dipo Setyadin</h1>
     <p class="role">Data Analyst | Report Automation</p>
     <p class="claim"><span data-l="en">I don't like spending time on work that repeats itself, so I automate it. Financial reports that used to take more than 4 hours now take less than 20 minutes.</span><span data-l="id">Saya tidak suka membuang waktu untuk pekerjaan yang berulang, jadi saya otomasi. Laporan keuangan yang dulu disusun lebih dari 4 jam, sekarang selesai kurang dari 20 menit.</span></p>
@@ -301,7 +308,13 @@ section{padding-top:80px}h2{font-size:31px}.contact h2{font-size:32px}.mail{font
 </div>
 
 <section class="band contact" id="contact"><div class="w">
-  <h2><span data-l="en">Have reports that take your team hours? Let's automate them.</span><span data-l="id">Punya laporan yang menyita waktu tim berjam-jam? Ayo kita otomasi.</span></h2>
+  <h2><span data-l="en">Looking for a Data Analyst who automates reports? Let's talk.</span><span data-l="id">Butuh Data Analyst yang bisa mengotomasi laporan? Mari bicara.</span></h2>
+  <ul class="terms">
+    <li><b><span data-l="en">Status</span><span data-l="id">Status</span></b><span data-l="en">Actively looking</span><span data-l="id">Aktif mencari kerja</span></li>
+    <li><b><span data-l="en">Work setup</span><span data-l="id">Sistem kerja</span></b><span data-l="en">Onsite, hybrid or remote</span><span data-l="id">Onsite, hybrid atau remote</span></li>
+    <li><b><span data-l="en">Location</span><span data-l="id">Lokasi</span></b><span data-l="en">South Jakarta, open to relocating</span><span data-l="id">Jakarta Selatan, bersedia relokasi</span></li>
+    <li><b><span data-l="en">Start</span><span data-l="id">Mulai</span></b><span data-l="en">Immediately</span><span data-l="id">Segera</span></li>
+  </ul>
   <a class="mail" href="mailto:rahmatdipo62@gmail.com">rahmatdipo62@gmail.com</a>
   <div class="btns">
     <a class="b p" href="mailto:rahmatdipo62@gmail.com"><span data-l="en">Send an email</span><span data-l="id">Kirim email</span></a>
