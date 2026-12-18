@@ -1,0 +1,101 @@
+{
+  "LifeExpectancyDashboard_17928113498960": {
+    "t": "Global Life Expectancy, 2000–2015",
+    "w": 1199,
+    "h": 926,
+    "topic": [
+      "Public health, WHO data",
+      "Kesehatan publik, data WHO"
+    ]
+  },
+  "HRAttritionDashboard_17926002985830": {
+    "t": "HR Attrition Dashboard",
+    "w": 1199,
+    "h": 926,
+    "topic": [
+      "People analytics",
+      "Analitik SDM"
+    ]
+  },
+  "ProductPerformanceDashboard_17782223908970": {
+    "t": "Product Performance Dashboard",
+    "w": 799,
+    "h": 626,
+    "topic": [
+      "Sales",
+      "Penjualan"
+    ]
+  },
+  "CustomerValueRetentionDashboard_17781297340860": {
+    "t": "Customer Value & Retention Dashboard",
+    "w": 799,
+    "h": 626,
+    "topic": [
+      "Customers",
+      "Pelanggan"
+    ]
+  },
+  "PricingStrategyDashboard_17780507447360": {
+    "t": "Pricing Strategy Dashboard",
+    "w": 799,
+    "h": 626,
+    "topic": [
+      "Pricing",
+      "Harga"
+    ]
+  },
+  "HOTELPERFORMANCEDASHBOARD": {
+    "t": "Hotel Performance Dashboard",
+    "w": 799,
+    "h": 626,
+    "topic": [
+      "Hotel bookings",
+      "Pemesanan hotel"
+    ]
+  },
+  "RevenueOptimizationDashboard": {
+    "t": "Revenue Optimization Dashboard",
+    "w": 799,
+    "h": 626,
+    "topic": [
+      "Hotel bookings",
+      "Pemesanan hotel"
+    ]
+  },
+  "GUESTBEHAVIORDASHBOARD": {
+    "t": "Guest Behavior Dashboard",
+    "w": 799,
+    "h": 626,
+    "topic": [
+      "Hotel bookings",
+      "Pemesanan hotel"
+    ]
+  },
+  "CancellationDeepDiveDashboard": {
+    "t": "Cancellation Deep Dive Dashboard",
+    "w": 799,
+    "h": 626,
+    "topic": [
+      "Hotel bookings",
+      "Pemesanan hotel"
+    ]
+  },
+  "SeasonalityDemandInsightsDashboard": {
+    "t": "Seasonality & Demand Insights Dashboard",
+    "w": 800,
+    "h": 626,
+    "topic": [
+      "Hotel bookings",
+      "Pemesanan hotel"
+    ]
+  },
+  "WarehouseInventory": {
+    "t": "Warehouse Inventory",
+    "topic": [
+      "Warehouse & inventory",
+      "Gudang & inventaris"
+    ],
+    "w": 1199,
+    "h": 926
+  }
+}

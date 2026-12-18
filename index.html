@@ -331,20 +331,23 @@ section{padding-top:80px}h2{font-size:31px}.contact h2{font-size:32px}.terms{gri
 /* ===== Edit here ===== */
 const LINKEDIN = "https://www.linkedin.com/in/rahmatdipo";
 const TABLEAU = "https://public.tableau.com/app/profile/rahmat.dipo.setyadin2576/vizzes";
-// Dashboard Tableau Public. wb/sheet diambil dari link: public.tableau.com/views/<wb>/<sheet>
-// Gambar pratinjau: assets/tableau/<wb>.webp (pakai noimg:1 jika tidak ada).
+// Dashboard Tableau Public: diisi otomatis tiap hari oleh scripts/sync_tableau.py.
+// Judul dan topik bisa diubah di scripts/tableau-meta.json. Sembunyikan workbook di Tableau Public agar tidak tampil di sini.
+/* DASHBOARDS:start */
 const DASHBOARDS = [
+  {t:"Warehouse Inventory", wb:"WarehouseInventory", sheet:"Floor", w:1199, h:926, topic:["Warehouse & inventory","Gudang & inventaris"]},
   {t:"Global Life Expectancy, 2000–2015", wb:"LifeExpectancyDashboard_17928113498960", sheet:"Overview", w:1199, h:926, topic:["Public health, WHO data","Kesehatan publik, data WHO"]},
   {t:"HR Attrition Dashboard", wb:"HRAttritionDashboard_17926002985830", sheet:"Overview", w:1199, h:926, topic:["People analytics","Analitik SDM"]},
   {t:"Product Performance Dashboard", wb:"ProductPerformanceDashboard_17782223908970", sheet:"ProductPerformanceDashboard", w:799, h:626, topic:["Sales","Penjualan"]},
   {t:"Customer Value & Retention Dashboard", wb:"CustomerValueRetentionDashboard_17781297340860", sheet:"CustomerValueRetentionDashboard", w:799, h:626, topic:["Customers","Pelanggan"]},
   {t:"Pricing Strategy Dashboard", wb:"PricingStrategyDashboard_17780507447360", sheet:"PricingStrategyDashboard", w:799, h:626, topic:["Pricing","Harga"]},
-  {t:"Hotel Performance Dashboard", wb:"HOTELPERFORMANCEDASHBOARD", sheet:"Dashboard1", w:799, h:626, topic:["Hotel bookings","Pemesanan hotel"]},
+  {t:"Seasonality & Demand Insights Dashboard", wb:"SeasonalityDemandInsightsDashboard", sheet:"SeasonalityDemandInsightsDashboard_1", w:800, h:626, topic:["Hotel bookings","Pemesanan hotel"], noimg:1},
+  {t:"Cancellation Deep Dive Dashboard", wb:"CancellationDeepDiveDashboard", sheet:"CancellationDeepDiveDashboard", w:799, h:626, topic:["Hotel bookings","Pemesanan hotel"]},
   {t:"Revenue Optimization Dashboard", wb:"RevenueOptimizationDashboard", sheet:"RevenueOptimizationDashboard", w:799, h:626, topic:["Hotel bookings","Pemesanan hotel"]},
   {t:"Guest Behavior Dashboard", wb:"GUESTBEHAVIORDASHBOARD", sheet:"GuestBehaviorDashboard", w:799, h:626, topic:["Hotel bookings","Pemesanan hotel"]},
-  {t:"Cancellation Deep Dive Dashboard", wb:"CancellationDeepDiveDashboard", sheet:"CancellationDeepDiveDashboard", w:799, h:626, topic:["Hotel bookings","Pemesanan hotel"]},
-  {t:"Seasonality & Demand Insights Dashboard", wb:"SeasonalityDemandInsightsDashboard", sheet:"SeasonalityDemandInsightsDashboard_1", w:800, h:626, topic:["Hotel bookings","Pemesanan hotel"], noimg:1}
+  {t:"Hotel Performance Dashboard", wb:"HOTELPERFORMANCEDASHBOARD", sheet:"Dashboard1", w:799, h:626, topic:["Hotel bookings","Pemesanan hotel"]}
 ];
+/* DASHBOARDS:end */
 /* ===================== */
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -443,7 +446,7 @@ dash.innerHTML = `<div class="dv"><div>
       <a class="b" id="open" target="_blank" rel="noopener">${L("Open on Tableau Public","Buka di Tableau Public")}</a></div></div>
   </div>
   <div class="dl" role="group" aria-label="Dashboards">${DASHBOARDS.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="false">
-    <span class="th" style="${img(d) ? `background-image:url('${img(d)}')` : ""}"></span><span><b>${esc(d.t)}</b><small>${L(esc(d.topic[0]), esc(d.topic[1]))}</small></span></button>`).join("")}
+    <span class="th" style="${img(d) ? `background-image:url('${img(d)}')` : ""}"></span><span><b>${esc(d.t)}</b><small>${d.topic ? L(esc(d.topic[0]), esc(d.topic[1])) : ""}</small></span></button>`).join("")}
     <a class="b" href="${TABLEAU}" target="_blank" rel="noopener" style="margin-top:10px;justify-self:start">${L("Full Tableau Public profile","Profil Tableau Public lengkap")}</a></div></div>`;
 const show = i => {
   cur = i; const d = DASHBOARDS[i];
@@ -453,7 +456,7 @@ const show = i => {
     : img(d) ? `<img src="${img(d)}" alt="${esc(d.t)}, static preview" width="${d.w}" height="${d.h}" loading="lazy">`
              : `<div class="none">${L("No preview image for this one. Make it interactive to load it.","Belum ada gambar pratinjau. Jadikan interaktif untuk memuatnya.")}</div>`;
   dash.querySelector(".sbar h3").textContent = d.t;
-  $("#dtop").innerHTML = L(esc(d.topic[0]), esc(d.topic[1]));
+  $("#dtop").innerHTML = d.topic ? L(esc(d.topic[0]), esc(d.topic[1])) : "";
   $("#open").href = vurl(d);
   $("#live").hidden = live;
 };
