@@ -27,7 +27,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--band:#0d2a1d;--bg:#131816;--sheet:#1a201d;--hd:#1f2623;--grid:#2e3733;--ink:#e3e8e4;--mute:#a2aca6;--dim:#86918b;--key:#8cc3a2;--sel:#1f3027;--shadow:0 30px 60px -30px rgba(0,0,0,.8)}}
 :root[data-theme=dark]{--band:#0d2a1d;--bg:#131816;--sheet:#1a201d;--hd:#1f2623;--grid:#2e3733;--ink:#e3e8e4;--mute:#a2aca6;--dim:#86918b;--key:#8cc3a2;--sel:#1f3027;--shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--bg);color:var(--ink);font:16.5px/1.6 "Bricolage Grotesque",system-ui,sans-serif;font-optical-sizing:auto;transition:background .25s,color .25s}
 html[data-lang=en] [data-l=id],html[data-lang=id] [data-l=en]{display:none}
@@ -37,7 +37,14 @@ a{color:inherit}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--bg);padding:8px 12px}
 
 /* band */
-.band{background:var(--band);color:var(--on)}
+.band,.bar{background:var(--band);color:var(--on)}
+.bar{position:sticky;top:0;z-index:50;transition:box-shadow .2s}
+.bar.up{box-shadow:0 1px 0 rgba(243,239,228,.12),0 8px 24px rgba(0,0,0,.18)}
+.bar :focus-visible{outline-color:var(--on)}
+.totop{position:fixed;right:22px;bottom:22px;z-index:40;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,239,228,.3);background:var(--band);color:var(--on);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{border-color:var(--on)}
+.totop svg{width:20px;height:20px}
 .band :focus-visible{outline-color:var(--on)}
 nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
 .nm{font-weight:700;font-size:17px;text-decoration:none}
@@ -179,7 +186,7 @@ footer{border-top:1px solid rgba(243,239,228,.15);margin-top:64px;padding-top:22
 @media(max-width:980px){.links{display:none}.row{grid-template-columns:1fr;gap:14px}.tl>li{grid-template-columns:70px minmax(0,1fr)}.tl .meta{grid-column:2}
 .dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:28px}.dl button{font-size:13.5px;padding:6px 6px 10px}
 .sk{grid-template-columns:repeat(2,minmax(0,1fr))}.sk>div:nth-child(3){padding-left:0;border-left:0}.two{grid-template-columns:1fr;gap:20px}}
-@media(max-width:700px){.w{padding:0 20px}.nm .ln{display:none}.nr{gap:12px}
+@media(max-width:700px){nav{height:62px}html{scroll-padding-top:80px}.totop{right:16px;bottom:16px}.w{padding:0 20px}.nm .ln{display:none}.nr{gap:12px}
 .hero{grid-template-columns:1fr;gap:28px;padding:24px 0 110px}.ph{width:150px}.ph img{box-shadow:0 0 0 6px var(--band),0 0 0 7px rgba(243,239,228,.35)}
 h1{font-size:44px}.claim{font-size:18px}.wsw{margin-top:-78px}
 .ws table{table-layout:fixed}.ws th,.ws td{padding:9px 7px;overflow-wrap:anywhere}.ws td.n{font-size:15.5px;white-space:normal;line-height:1.2}.ws{font-size:12.5px}.ws .rn{width:26px}.ws tr.h td:not(.rn){font-size:12.5px}.fx .ref{min-width:44px}.fx .f,.fx i{padding:0 8px}
@@ -190,7 +197,7 @@ section{padding-top:80px}h2{font-size:31px}.contact h2{font-size:32px}.terms{gri
 </head>
 <body>
 <a class="skip" href="#work"><span data-l="en">Skip to content</span><span data-l="id">Langsung ke konten</span></a>
-<div class="band" id="top"><div class="w">
+<div class="bar"><div class="w">
 <nav aria-label="Main">
   <a class="nm" href="#top">Rahmat Dipo<span class="ln"> Setyadin</span></a>
   <div class="nr">
@@ -212,6 +219,8 @@ section{padding-top:80px}h2{font-size:31px}.contact h2{font-size:32px}.terms{gri
     </div>
   </div>
 </nav>
+</div></div>
+<div class="band" id="top"><div class="w">
 <header class="hero">
   <div class="ph"><img src="assets/photo.jpg" alt="Portrait of Rahmat Dipo Setyadin" width="300" height="300"></div>
   <div>
@@ -331,6 +340,7 @@ section{padding-top:80px}h2{font-size:31px}.contact h2{font-size:32px}.terms{gri
   <footer>© <span id="yr">2026</span> Rahmat Dipo Setyadin</footer>
 </div></section>
 
+<button class="totop" id="totop" type="button" aria-label="Back to top / Kembali ke atas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
 {
 /* ===== Edit here ===== */
@@ -379,6 +389,13 @@ const setTheme = t => {
   tb.forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t));
 };
 tb.forEach(b => { b.setAttribute("aria-pressed", b.dataset.t === (root.dataset.theme || "auto")); b.addEventListener("click", () => setTheme(b.dataset.t)); });
+
+/* sticky bar shadow and back-to-top button, driven by whether the hero is on screen */
+{
+  const bar = $(".bar"), up = $("#totop");
+  new IntersectionObserver(([e]) => { const past = !e.isIntersecting; bar.classList.toggle("up", past); up.classList.toggle("on", past); }, {rootMargin: "-120px 0px 0px 0px"}).observe($(".hero"));
+  up.addEventListener("click", () => { window.scrollTo({top: 0}); $(".nm").focus({preventScroll: true}); });
+}
 
 /* worksheet: recalculates once when it comes into view */
 {
