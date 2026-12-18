@@ -117,21 +117,26 @@ h2+.lead{margin-top:-20px}
 .tl .minor h3{font-size:17px}.tl .minor{padding:20px 0}
 
 /* dashboards */
-.dv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,20em);gap:28px;align-items:start}
+[hidden]{display:none!important}
+.dv{display:block}
 .stage{border:1px solid var(--grid);border-radius:10px;background:#fff;overflow:hidden;box-shadow:var(--shadow)}
-.stage img,.stage iframe{display:block;width:100%;height:auto;border:0}
+.stage img{display:block;width:100%;height:auto;margin:0 auto}
+.fit{position:relative;overflow:hidden}
+.fit iframe{position:absolute;top:0;left:50%;border:0;transform-origin:top center}
 .stage .none{aspect-ratio:4/3;display:grid;place-items:center;color:#555;background:#f3f3f3;padding:24px;text-align:center}
 .sbar{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:18px}
 .sbar h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
 .sbar small{color:var(--dim);font-size:14px}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
-.dl{display:grid;gap:2px;max-height:min(80vh,760px);overflow:auto;padding:2px}
-.dl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:8px;border-radius:8px;border:1px solid transparent;min-height:44px;font-size:15px;line-height:1.3;color:var(--mute)}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.dl>a{grid-column:1/-1}
+.dl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;padding:10px 10px 14px;border-radius:10px;border:1px solid var(--grid);min-height:44px;font-size:15px;line-height:1.3;color:var(--mute)}
 .dl button:hover{color:var(--ink);background:var(--sheet)}
 .dl button[aria-pressed=true]{color:var(--ink);background:var(--sel);border-color:var(--key)}
 .dl button:focus-visible{outline:2px solid var(--key);outline-offset:1px}
 .dl b{font-weight:600}
-.dl .th{width:72px;aspect-ratio:4/3;border-radius:5px;background:#e9ece9 center/cover no-repeat;border:1px solid var(--grid)}
+.dl .th{width:100%;aspect-ratio:16/10;border-radius:6px;background:#e9ece9 top center/cover no-repeat;border:1px solid var(--grid)}
+.dl button>span:last-child{padding:0 4px}
 .dl small{display:block;color:var(--dim);font-size:13px}
 
 /* skills */
@@ -172,7 +177,7 @@ h2+.lead{margin-top:-20px}
 footer{border-top:1px solid rgba(243,239,228,.15);margin-top:64px;padding-top:22px;font-size:14px;color:var(--onm)}
 
 @media(max-width:980px){.links{display:none}.row{grid-template-columns:1fr;gap:14px}.tl>li{grid-template-columns:70px minmax(0,1fr)}.tl .meta{grid-column:2}
-.dv{grid-template-columns:minmax(0,1fr)}.dl{max-height:none;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}.dl button{font-size:14px;padding:8px 8px 12px}
 .sk{grid-template-columns:repeat(2,minmax(0,1fr))}.sk>div:nth-child(3){padding-left:0;border-left:0}.two{grid-template-columns:1fr;gap:20px}}
 @media(max-width:700px){.w{padding:0 20px}.nm .ln{display:none}.nr{gap:12px}
 .hero{grid-template-columns:1fr;gap:28px;padding:24px 0 110px}.ph{width:150px}.ph img{box-shadow:0 0 0 6px var(--band),0 0 0 7px rgba(243,239,228,.35)}
@@ -452,14 +457,23 @@ const show = i => {
   cur = i; const d = DASHBOARDS[i];
   dash.querySelectorAll(".dl button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
   dash.querySelector(".stage").innerHTML = live
-    ? `<iframe title="${esc(d.t)}" style="aspect-ratio:${d.w}/${d.h + 27}" src="${vurl(d)}?:embed=y&:showVizHome=no&:display_count=n"></iframe>`
-    : img(d) ? `<img src="${img(d)}" alt="${esc(d.t)}, static preview" width="${d.w}" height="${d.h}" loading="lazy">`
+    ? `<div class="fit"><iframe title="${esc(d.t)}" style="width:${d.w}px;height:${d.h + 27}px" src="${vurl(d)}?:embed=y&:showVizHome=no&:display_count=n"></iframe></div>`
+    : img(d) ? `<img src="${img(d)}" alt="${esc(d.t)}, static preview" width="${d.w}" height="${d.h}" style="max-width:${d.w}px" loading="lazy">`
              : `<div class="none">${L("No preview image for this one. Make it interactive to load it.","Belum ada gambar pratinjau. Jadikan interaktif untuk memuatnya.")}</div>`;
   dash.querySelector(".sbar h3").textContent = d.t;
   $("#dtop").innerHTML = d.topic ? L(esc(d.topic[0]), esc(d.topic[1])) : "";
   $("#open").href = vurl(d);
   $("#live").hidden = live;
+  fit();
 };
+/* a Tableau dashboard has a fixed size, so shrink the live one to fit the page */
+const fit = () => {
+  const f = dash.querySelector(".fit"); if (!f) return;
+  const d = DASHBOARDS[cur], k = Math.min(1, f.clientWidth / d.w);
+  f.firstChild.style.transform = `translateX(-50%) scale(${k})`;
+  f.style.height = (d.h + 27) * k + "px";
+};
+new ResizeObserver(fit).observe(dash.querySelector(".stage"));
 dash.querySelectorAll(".dl button").forEach(b => b.addEventListener("click", () => {
   show(+b.dataset.i);
   const top = dash.querySelector(".stage").getBoundingClientRect().top;
